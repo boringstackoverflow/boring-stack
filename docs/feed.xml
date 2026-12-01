@@ -6,7 +6,15 @@
     <atom:link href="https://boringstack.org/feed.xml" rel="self" type="application/rss+xml" />
     <description>One practical email each week on how to build web apps with Go + SQLite + Litestream + Caddy + a $5 VPS.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 24 Nov 2026 17:09:08 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 01 Dec 2026 17:08:03 +0000</lastBuildDate>
+
+    <item>
+      <title>Make old rows searchable when you add SQLite FTS5</title>
+      <link>https://boringstack.org/issues/2026-12-01-sqlite-fts5-backfill.html</link>
+      <guid isPermaLink="true">https://boringstack.org/issues/2026-12-01-sqlite-fts5-backfill.html</guid>
+      <pubDate>Tue, 01 Dec 2026 17:08:03 +0000</pubDate>
+      <description>Backfill and verify your FTS5 index in one migration so search finds notes saved before launch.</description>
+    </item>
 
     <item>
       <title>A private dashboard for SQLite pool waits</title>

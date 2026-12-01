@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Make old rows searchable when you add SQLite FTS5 — Boring Stack</title>
+<meta name="description" content="Backfill and verify your FTS5 index in one migration so search finds notes saved before launch.">
+<link rel="canonical" href="https://boringstack.org/issues/2026-12-01-sqlite-fts5-backfill.html">
+
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" type="image/x-icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Make old rows searchable when you add SQLite FTS5">
+<meta property="og:description" content="Backfill and verify your FTS5 index in one migration so search finds notes saved before launch.">
+<meta property="og:url" content="https://boringstack.org/issues/2026-12-01-sqlite-fts5-backfill.html">
+<meta property="og:image" content="https://boringstack.org/og-image.png">
+<meta property="article:published_time" content="2026-12-01">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="application/rss+xml" title="Boring Stack Weekly" href="../feed.xml">
+</head>
+<body>
+
+<nav class="topbar" aria-label="primary">
+  <span class="nameplate"><a href="../"><img src="../favicon-32x32.png" alt="" width="22" height="22">Boring Stack</a></span>
+  <span class="links">
+    <a href="../manifesto.html">manifesto</a>
+    <a href="../showcase.html">showcase</a>
+    <a href="./">issues</a>
+    <a href="../#newsletter">newsletter</a>
+    <a href="https://github.com/boringstackoverflow/boring-stack">github</a>
+  </span>
+</nav>
+
+<article id="newsletter-body" class="issue">
+  <p class="issue-meta">December 1, 2026 · issue #15</p>
+  <h1>Make old rows searchable when you add SQLite FTS5</h1>
+  <!-- newsletter-plan: 30; scheduled: 2026-12-01 -->
+<p>Search for <code>invoice</code> in a notes app just after adding full-text search. The note you saved this morning comes back, and last month’s invoice is missing. When you add an external-content FTS5 index to an existing SQLite database, install the write triggers, run <code>rebuild</code>, and check the index against the notes table before committing the migration.</p>
+<p>The <code>notes</code> table holds the text. The FTS5 table uses each note’s <code>id</code> as its index row ID, and the triggers update the index whenever a note changes. A plain <code>SELECT count(*) FROM notes_fts</code> reads through to <code>notes</code>, so even a correct count says nothing about which notes are searchable. <code>MATCH</code> looks up the term in the index. <a href="https://www.sqlite.org/fts5.html#external_content_table_pitfalls">SQLite’s external-content pitfalls</a></p>
+<h2 id="try-a-search-before-the-rebuild">Try a search before the rebuild</h2>
+<p>Save this example as <code>example.sql</code> and run <code>sqlite3 -bail :memory: &lt; example.sql</code>. The database lives in memory, and <code>-bail</code> stops the script on its first SQL error. The current upstream release is SQLite 3.54.1. FTS5 availability depends on how SQLite was built, so also try the migration on a disposable database through the same driver, build and connection settings as your Go app. <a href="https://www.sqlite.org/cli.html#command_line_options">SQLite shell options</a> · <a href="https://www.sqlite.org/download.html">SQLite downloads</a> · <a href="https://www.sqlite.org/fts5.html#compiling_and_using_fts5">FTS5 build options</a></p>
+<pre><code class="language-sql">CREATE TABLE notes (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  body TEXT NOT NULL
+);
+INSERT INTO notes VALUES (1, 'April invoice', 'Paid on Friday');
+
+BEGIN IMMEDIATE;
+CREATE VIRTUAL TABLE notes_fts USING fts5(
+  title, body, content='notes', content_rowid='id'
+);
+
+CREATE TRIGGER notes_fts_insert AFTER INSERT ON notes BEGIN
+  INSERT INTO notes_fts(rowid, title, body)
+  VALUES (new.id, new.title, new.body);
+END;
+
+CREATE TRIGGER notes_fts_delete AFTER DELETE ON notes BEGIN
+  INSERT INTO notes_fts(notes_fts, rowid, title, body)
+  VALUES ('delete', old.id, old.title, old.body);
+END;
+
+CREATE TRIGGER notes_fts_update AFTER UPDATE ON notes BEGIN
+  INSERT INTO notes_fts(notes_fts, rowid, title, body)
+  VALUES ('delete', old.id, old.title, old.body);
+  INSERT INTO notes_fts(rowid, title, body)
+  VALUES (new.id, new.title, new.body);
+END;
+
+-- Simulate a save after the triggers are in place.
+INSERT INTO notes VALUES (2, 'May invoice', 'Due on Monday');
+SELECT count(*) FROM notes_fts;
+SELECT rowid FROM notes_fts WHERE notes_fts MATCH 'invoice';
+
+INSERT INTO notes_fts(notes_fts) VALUES ('rebuild');
+INSERT INTO notes_fts(notes_fts, rank) VALUES ('integrity-check', 1);
+COMMIT;
+
+SELECT rowid, title
+FROM notes_fts
+WHERE notes_fts MATCH 'invoice'
+ORDER BY rowid;
+</code></pre>
+<p>Before the rebuild, the count is <code>2</code> and the search returns only ID <code>2</code>. The insert trigger indexed May’s invoice as it was saved. The final query returns both IDs because <code>rebuild</code> reads the existing notes. The delete and update triggers use the old text to remove its terms, and an update then indexes the new text. <a href="https://www.sqlite.org/fts5.html#the_delete_command">FTS5’s delete command</a></p>
+<p>Run the example again with the <code>rebuild</code> line removed. The check fails before <code>COMMIT</code> because ID <code>1</code> is missing from the index. The <code>1</code> in the check tells FTS5 to compare its index with <code>notes</code>. Omitting it checks internal consistency, which can pass when the index holds only May’s invoice. <a href="https://www.sqlite.org/fts5.html#the_integrity_check_command">FTS5’s integrity check</a></p>
+<h2 id="run-the-check-before-enabling-search">Run the check before enabling search</h2>
+<p>The Boring Stack scaffold reserves <code>migrations/</code> for SQL. Its <code>/healthz</code> handler returns <code>ok</code> and the version, so a passing deploy check leaves search untested. Put the virtual table, triggers, rebuild and check in your next migration. Keep the sample table, data and queries in a test.</p>
+<p>If your runner wraps migrations in a transaction, leave out the example’s <code>BEGIN IMMEDIATE</code> and <code>COMMIT</code>. If you run migrations directly from Go, execute all the statements through the same <code>sql.Tx</code> and roll back on error. Enable the search route after commit succeeds. <a href="https://go.dev/doc/database/execute-transactions">Go transaction guide</a> · <a href="https://www.sqlite.org/lang_transaction.html">SQLite transaction rules</a></p>
+<p>Check import jobs before rolling out the triggers. When <code>INSERT OR REPLACE</code> replaces a row by primary key and recursive triggers are off, SQLite skips the delete trigger for the displaced row. An invoice changed to a receipt can still match <code>invoice</code> and return the new title. For this schema, use <code>INSERT ... ON CONFLICT(id) DO UPDATE</code> to run the update trigger on a conflicting ID. <a href="https://www.sqlite.org/lang_conflict.html">SQLite conflict handling</a> · <a href="https://www.sqlite.org/lang_upsert.html">SQLite UPSERT</a></p>
+<p>FTS5 runs inside SQLite, which carries no license fee. The index uses disk space, and every save that fires a trigger also updates it. SQLite allows one writer at a time even in WAL mode, so a rebuild and its check can hold up other saves until commit. Time the whole migration on a representative copy before choosing how long to pause writes. <a href="https://www.sqlite.org/copyright.html">SQLite licensing</a> · <a href="https://www.sqlite.org/wal.html#concurrency">WAL concurrency</a></p>
+<p>If the extra indexing work pushes normal saves past your latency budget, move search to a separate index and keep <code>notes</code> as the source. First record each insert, edit or delete in an ordered change table in the same SQLite transaction as the note change. For a small cutover, pause writes, let in-flight transactions finish, and seed the new index from <code>notes</code> using the same IDs. Have a worker apply changes after the last sequence number included in the export, and switch the search handler before resuming writes. A saved note can now take time to appear in search.</p>
+<p>Add a test that saves a note before running the migration and checks for that exact ID in the search response.</p>
+
+</article>
+
+<footer>
+  <span><a href="./">← all issues</a> · <a href="../#newsletter">subscribe</a></span>
+  <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>
+</footer>
+
+<noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues" alt="" width="1" height="1" style="position:absolute"></noscript>
+<script src="../analytics.js"></script>
+
+</body>
+</html>
