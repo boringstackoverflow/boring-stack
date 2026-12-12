@@ -1,0 +1,17 @@
+<section class="weekly" id="newsletter" aria-labelledby="weekly-title">
+  <div>
+    <h2 id="weekly-title">Boring Stack Weekly</h2>
+    <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
+    {{if eq . "archive"}}<a href="../#quickstart">Try Boring Stack →</a>{{else}}<a href="./">Browse past issues →</a>{{end}}
+  </div>
+  <div>
+    <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
+      <input type="hidden" name="list" value="boring-stack-weekly">
+      <label for="signup-email">Email address</label>
+      <input type="email" name="email" id="signup-email" autocomplete="email" required placeholder="you@example.com">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p role="status" class="form-result" aria-live="polite"></p>
+    <p class="fine-print">Free. Confirm by email. Unsubscribe anytime.</p>
+  </div>
+</section>

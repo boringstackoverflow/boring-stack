@@ -22,23 +22,30 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" type="application/rss+xml" title="Boring Stack Weekly" href="../feed.xml">
 </head>
 <body>
 
-<nav class="topbar" aria-label="primary">
-  <span class="nameplate"><a href="../"><img src="../favicon-32x32.png" alt="" width="22" height="22">Boring Stack</a></span>
-  <span class="links">
-    <a href="../manifesto.html">manifesto</a>
-    <a href="../showcase.html">showcase</a>
-    <a href="./">issues</a>
-    <a href="../#newsletter">newsletter</a>
-    <a href="https://github.com/boringstackoverflow/boring-stack">github</a>
-  </span>
+<nav class="topbar" aria-label="Primary">
+  <a class="nameplate" href="../"><img src="../favicon-32x32.png" alt="" width="30" height="30">Boring Stack</a>
+  <div class="links">
+    <a href="../#quickstart">Quickstart</a>
+    <a href="../manifesto.html">Manifesto</a>
+    <a href="../showcase.html">Showcase</a>
+    <a href="./" aria-current="location">Issues</a>
+  </div>
+  <div class="actions">
+    <a class="repo" href="https://github.com/boringstackoverflow/boring-stack" aria-label="GitHub repository">
+      <span>GitHub</span>
+    </a>
+    <a class="subscribe" href="#newsletter">Subscribe</a>
+  </div>
 </nav>
 
+<main>
+<a class="back-link" href="./">← All issues</a>
 <article id="newsletter-body" class="issue">
   <p class="issue-meta">September 1, 2026 · issue #10</p>
   <h1>Your backup agent can&#39;t read your database</h1>
@@ -131,13 +138,39 @@ fi
 
 </article>
 
+<section class="weekly" id="newsletter" aria-labelledby="weekly-title">
+  <div>
+    <h2 id="weekly-title">Boring Stack Weekly</h2>
+    <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
+    <a href="./">Browse past issues →</a>
+  </div>
+  <div>
+    <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
+      <input type="hidden" name="list" value="boring-stack-weekly">
+      <label for="signup-email">Email address</label>
+      <input type="email" name="email" id="signup-email" autocomplete="email" required placeholder="you@example.com">
+      <button type="submit">Subscribe</button>
+    </form>
+    <p role="status" class="form-result" aria-live="polite"></p>
+    <p class="fine-print">Free. Confirm by email. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+
+<nav class="adjacent" aria-label="More issues">
+  <a href="2026-08-22-boring-stack-is-now-something-you-can-run.html"><span>← Older issue</span>Boring Stack is now something you can run</a>
+  <a href="2026-09-12-the-two-health-checks-a-one-vps-app-actually-needs.html"><span>Newer issue →</span>The two health checks a one-VPS app actually needs</a>
+</nav>
+
+</main>
 <footer>
-  <span><a href="./">← all issues</a> · <a href="../#newsletter">subscribe</a></span>
+  <span><a href="./">← all issues</a> · <a href="#newsletter">subscribe</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>
 </footer>
 
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
+<script src="../forms.js"></script>
 
 </body>
 </html>

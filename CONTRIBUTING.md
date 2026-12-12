@@ -21,7 +21,9 @@ Thanks for caring enough to send a patch. The boring stack stays boring on purpo
 2. Make the change. Keep the diff tight — one concern per PR.
 3. If you touched `SKILL.md`, smoke-test by re-running `docs/install.sh` locally and confirming the file ends up where you expect.
 4. If you touched `docs/add.sh`, run it in a clean temp directory with `--tool all` and confirm every file lands without error.
-5. Open the PR. Title in the imperative ("add Cursor support to add.sh"). Body explains the why.
+5. If you changed `scaffold/` or `templates/`, run `make starter` and commit any changes to `docs/assets/myapp.zip`. The `make test` suite checks that the ZIP matches the generated app.
+6. For optional browser tests, run `node --test tools/site.test.cjs` with Playwright and its Chromium browser installed.
+7. Open the PR. Title in the imperative ("add Cursor support to add.sh"). Body explains the why.
 
 ## Releases
 

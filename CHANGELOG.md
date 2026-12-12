@@ -7,11 +7,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ## [Unreleased]
 
 ### Added
+- Try the Go starter from the [quickstart](https://boringstack.org/#quickstart) with a project name of your choice, or download its source ZIP without installing the CLI. Run `make starter` to refresh the download when the scaffold changes.
+- Search the [newsletter archive](https://boringstack.org/issues/), share a filtered list, and browse adjacent issues. Readers can subscribe directly from the archive or an article.
 - `boringstack` standard-library Go CLI with `new`, `init`, `dev`, `doctor`, `deploy`, `version`, and dry-run support.
 - Canonical runnable project scaffold with embedded templates/assets, graceful shutdown, `/healthz`, generated smoke tests, stack decision record, agent guidance, and production deploy files.
 - Safety and integration coverage for path validation, overwrite refusal, generated-project test/vet/build, and a live HTTP smoke test.
 
 ### Changed
+- The homepage opens with a working install command and a stack diagram. The mobile navigation links directly to the quickstart, project showcase and newsletter.
+- Signup and project submissions show confirmation instructions only when the server accepts a request. Failed submissions keep the entered details for another attempt.
 - The one-line installer now builds the CLI into `~/.local/bin` when Go 1.22+ is present while preserving skill-only installation when it is not.
 - The skill now invokes the canonical CLI scaffold before adding a prompt-specific product slice instead of carrying a duplicate `main.go` recipe.
 - Corrected stack intake copy from four questions to five.

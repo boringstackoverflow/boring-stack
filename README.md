@@ -46,7 +46,7 @@ curl -fsSL https://boringstack.org/install.sh | bash
 
 That clones the project to `~/.boring-stack`, builds the CLI into `~/.local/bin/boringstack` when Go 1.22+ is available, and wires the skill into tools that have a user-level config (Claude Code, Codex CLI). Idempotent — re-run any time to update.
 
-Create something concrete:
+Choose a project name in the [quickstart](https://boringstack.org/#quickstart) or try `myapp` with the CLI.
 
 ```bash
 boringstack new myapp
@@ -55,6 +55,8 @@ boringstack dev
 ```
 
 The generator refuses to overwrite existing work, then formats, tests, and builds the result. For an agent-built product, ask: `Build me an expense-tracking SaaS using Boring Stack.`
+
+To try the app without installing the CLI, [download the starter ZIP](https://boringstack.org/assets/myapp.zip) and unzip it. With Go 1.22 or newer, run `go test ./...` and then `go run .` inside `myapp`. Open [localhost:8080](http://localhost:8080/) to see the app.
 
 For tools that only support project-level rules (Cursor, Copilot, Cline, Aider, Gemini, Windsurf, Continue, Zed), run this from inside any project where you want the boring stack defaults:
 
@@ -156,7 +158,7 @@ The skill is MIT and stays MIT no matter what happens to commercial Borela. Use 
 
 ## Contributing
 
-Issues and PRs welcome. The bar for new stack-choice trade-offs is high: each one needs real numbers, a real migration path, and an honest "does this fit your project?" closer. The skill loses credibility if it bootstraps the boring stack at projects that don't fit, so the "When NOT to use this skill" section in `SKILL.md` is load-bearing too.
+Issues and PRs welcome. See the [contributor guide](CONTRIBUTING.md) for build and test commands. The bar for new stack-choice trade-offs is high: each one needs real numbers, a real migration path, and an honest "does this fit your project?" closer. The skill loses credibility if it bootstraps the boring stack at projects that don't fit, so the "When NOT to use this skill" section in `SKILL.md` is load-bearing too.
 
 If you've got a war story (boring stack saved you, boring stack failed you, you migrated off and here's why), open an issue. The weekly newsletter pulls from those reports and from real projects using the stack.
 

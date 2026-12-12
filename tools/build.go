@@ -56,16 +56,36 @@ var imageDir = "../docs/showcase"
 func setImageDir(d string) { imageDir = d }
 
 type Issue struct {
-	Slug      string
-	Title     string
-	Summary   string
-	Draft     bool
-	Date      time.Time
-	DateHuman string
-	DateISO   string
-	PubDate   string
-	Number    int
-	HTMLBody  template.HTML
+	Slug         string
+	Title        string
+	Summary      string
+	Draft        bool
+	Date         time.Time
+	DateHuman    string
+	DateISO      string
+	PubDate      string
+	Number       int
+	HTMLBody     template.HTML
+	Older, Newer *Issue
+}
+
+// linkIssues receives the newest issue first. Drafts have preview pages,
+// but must never appear in archive results or links on public articles.
+func linkIssues(issues []*Issue) []*Issue {
+	var published []*Issue
+	var newer *Issue
+	for _, issue := range issues {
+		if issue.Draft {
+			continue
+		}
+		if newer != nil {
+			newer.Older = issue
+			issue.Newer = newer
+		}
+		newer = issue
+		published = append(published, issue)
+	}
+	return published
 }
 
 func main() {
@@ -124,8 +144,10 @@ func buildIssues() {
 	}
 	sort.Slice(issues, func(i, j int) bool { return issues[i].Date.After(issues[j].Date) })
 
-	tIssue := template.Must(template.ParseFiles(filepath.Join(templateDir, "issue.html.tmpl")))
-	tIndex := template.Must(template.ParseFiles(filepath.Join(templateDir, "index.html.tmpl")))
+	published := linkIssues(issues)
+
+	tIssue := template.Must(template.ParseFiles(filepath.Join(templateDir, "issue.html.tmpl"), filepath.Join(templateDir, "weekly.html.tmpl")))
+	tIndex := template.Must(template.ParseFiles(filepath.Join(templateDir, "index.html.tmpl"), filepath.Join(templateDir, "weekly.html.tmpl")))
 	// Use text/template for XML so the <?xml …?> declaration and `+` in
 	// timestamps don't get HTML-escaped.
 	tFeed := texttemplate.Must(texttemplate.ParseFiles(filepath.Join(templateDir, "feed.xml.tmpl")))
@@ -147,7 +169,7 @@ func buildIssues() {
 	if err != nil {
 		log.Fatalf("create %s: %v", indexPath, err)
 	}
-	if err := tIndex.Execute(idxF, struct{ Issues []*Issue }{issues}); err != nil {
+	if err := tIndex.Execute(idxF, struct{ Issues []*Issue }{published}); err != nil {
 		log.Fatalf("render index: %v", err)
 	}
 	idxF.Close()

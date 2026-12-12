@@ -14,45 +14,63 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../style.css">
 <link rel="alternate" type="application/rss+xml" title="Boring Stack Weekly" href="../feed.xml">
 </head>
 <body>
 
-<nav class="topbar" aria-label="primary">
-  <span class="nameplate"><a href="../"><img src="../favicon-32x32.png" alt="" width="22" height="22">Boring Stack</a></span>
-  <span class="links">
-    <a href="../manifesto.html">manifesto</a>
-    <a href="../showcase.html">showcase</a>
-    <a href="./">issues</a>
-    <a href="../#newsletter">newsletter</a>
-    <a href="https://github.com/boringstackoverflow/boring-stack">github</a>
-  </span>
+<nav class="topbar" aria-label="Primary">
+  <a class="nameplate" href="../"><img src="../favicon-32x32.png" alt="" width="30" height="30">Boring Stack</a>
+  <div class="links">
+    <a href="../#quickstart">Quickstart</a>
+    <a href="../manifesto.html">Manifesto</a>
+    <a href="../showcase.html">Showcase</a>
+    <a href="./" aria-current="page">Issues</a>
+  </div>
+  <div class="actions">
+    <a class="repo" href="https://github.com/boringstackoverflow/boring-stack" aria-label="GitHub repository">
+      <span>GitHub</span>
+    </a>
+    <a class="subscribe" href="#newsletter">Subscribe</a>
+  </div>
 </nav>
 
+<main class="archive">
 <h1 class="hero">Boring Stack Weekly<span class="dot">.</span></h1>
-<p class="subhead">One practical email each week on how to build with Boring Stack. <a href="../feed.xml">RSS</a> · <a href="../#newsletter">subscribe by email</a>.</p>
+<p class="subhead">Field notes from building small web apps.<br><a href="#newsletter">Get the next issue</a> · <a href="../feed.xml">RSS</a></p>
 
-<section>
-  <ol class="issue-list">
+<section aria-label="Issue archive">
+  <div id="issue-search" hidden>
+    <label for="filter">Search issues</label>
+    <input id="filter" type="search" placeholder="Try SQLite, backups or #12" autocomplete="off" aria-controls="issues">
+    <div class="search-info">
+      <span id="results" role="status"></span>
+      <button type="button" id="clear-search" hidden>Clear search</button>
+    </div>
+  </div>
+  <ol id="issues" class="issue-list">
 {{range .Issues}}
     <li>
-      <a href="{{.Slug}}.html"><strong>{{.Title}}</strong></a>
-      <span class="issue-meta">{{.DateHuman}} · issue #{{.Number}}</span>
+      <span class="issue-meta">#{{.Number}} · <time datetime="{{.DateISO}}">{{.DateHuman}}</time></span>
+      <a href="{{.Slug}}.html">{{.Title}}</a>
       {{if .Summary}}<p class="issue-summary">{{.Summary}}</p>{{end}}
     </li>
 {{end}}
   </ol>
 </section>
 
+{{template "weekly.html.tmpl" "archive"}}
+</main>
 <footer>
-  <span><a href="../#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
+  <span><a href="#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT</span>
 </footer>
 
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues/" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
+<script src="../forms.js"></script>
+<script src="../search.js"></script>
 
 </body>
 </html>
