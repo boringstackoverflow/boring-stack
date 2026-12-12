@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 425" fill="none" stroke="#20221f" stroke-width="1.6" stroke-linejoin="round">
+  <title>A Go application, SQLite storage and a single Linux server</title>
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#99998d" stroke="none" opacity=".53"/>
+    </pattern>
+    <pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <path d="M0 0V4" stroke-width="1.3" stroke="#23231e" opacity=".52"/>
+    </pattern>
+    <path id="top" d="M47 87 191 15Q199 11 207 15L351 87Q359 91 351 95L207 167Q199 171 191 167L47 95Q39 91 47 87Z"/>
+    <path id="front" d="M43 91Q43 93 47 95L191 167Q199 171 207 167L351 95Q355 93 355 91V125Q355 128 351 130L207 202Q199 206 191 202L47 130Q43 128 43 125Z"/>
+    <path id="right" d="M199 169Q203 169 207 167L351 95Q355 93 355 91V125Q355 128 351 130L207 202Q203 204 199 204Z"/>
+    <g id="pins" fill="#20221f" stroke="none">
+      <ellipse cx="65" cy="91" rx="3" ry="1.7"/><ellipse cx="333" cy="91" rx="3" ry="1.7"/>
+      <ellipse cx="199" cy="24" rx="3" ry="1.7"/><ellipse cx="199" cy="158" rx="3" ry="1.7"/>
+    </g>
+    <path id="vents" stroke-linecap="round" stroke-width="3" d="M0 0v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12m6-9v12"/>
+    <g id="drives">
+      <path d="M0 0h90v17H0z" fill="#deded5"/><path d="M6 5h64M6 10h64" stroke="#77796f" stroke-width="1.2"/>
+      <circle cx="81" cy="8" r="3.5" fill="#ff6729"/>
+    </g>
+    <style>
+      .ink{stroke:#343630}.label{fill:#252621;stroke:none;font:500 16px "IBM Plex Mono",monospace}
+      @media(prefers-color-scheme:dark){.ink{stroke:#d0cec2}.label{fill:#f0eee6}}
+    </style>
+  </defs>
+  <rect width="530" height="425" fill="url(#dots)" stroke="none"/>
+  <path d="M30 327 196 244l173 86-166 83Z" stroke="none" fill="url(#hatch)"/>
+  <path class="ink" stroke-dasharray="4 5" stroke-width="1" d="M43 98V307M355 98V307M199 160V400M76 113V290M322 108V289"/>
+  <!-- The host, with a power switch and a vented front panel. -->
+  <g transform="translate(0 193)">
+    <use href="#front" fill="#313330"/><use href="#right" fill="#171917"/>
+    <use href="#top" fill="#53564f"/><use href="#pins"/>
+    <use href="#vents" transform="translate(61 111)" stroke="#f0efe7"/>
+    <g transform="matrix(1 .5 0 1 151 148)" stroke="#fcf9ee">
+      <circle cx="19" cy="0" r="8" fill="#20221f"/><circle cx="19" r="3.5" stroke="none" fill="#ff713d"/>
+    </g>
+    <path d="M222 173 333 117M222 179 333 123" stroke="#787b72"/>
+  </g>
+  <g transform="translate(0 97)">
+    <use href="#front" fill="#f9f9f3"/><use href="#right" fill="#d6d7ce"/>
+    <use href="#right" fill="url(#hatch)"/><use href="#top" fill="#f9f9f3"/><use href="#pins"/>
+    <use href="#drives" transform="matrix(1 .5 0 1 60 111)"/>
+    <path d="M164 165v-12m6 15v-12m6 15v-12m6 15v-12" stroke-width="3"/>
+  </g>
+  <use href="#front" fill="#f96122"/><use href="#right" fill="#e14a13"/>
+  <use href="#right" fill="url(#hatch)"/><use href="#top" fill="#ff783e"/><use href="#pins"/>
+  <path d="M52 104 190 173" stroke="#ffb989" stroke-width="1.3"/>
+  <use href="#vents" transform="translate(119 139) scale(.92)"/>
+  <path d="M60 117 84 129" stroke-width="5" stroke-linecap="round"/>
+  <g transform="matrix(1 .5 -1 .5 185 59)" stroke="#20221f" stroke-width="10" stroke-linejoin="miter">
+    <path d="m0 3 21 21L0 45m30-1h35"/>
+  </g>
+  <g class="ink" stroke-width="1.4">
+    <path d="M302 95h66l28-28h23M302 195h117M302 291h67l28 28h22"/>
+    <g fill="#fafaf8" stroke="#22241e"><circle cx="302" cy="95" r="4"/><circle cx="302" cy="195" r="4"/><circle cx="302" cy="291" r="4"/></g>
+  </g>
+  <g class="label"><text x="430" y="72">Go app</text><text x="430" y="200">SQLite</text><text x="430" y="324">Linux VPS</text></g>
+</svg>

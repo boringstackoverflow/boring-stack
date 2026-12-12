@@ -90,36 +90,98 @@ p.subhead {
   max-width: var(--content-max); margin: 0 auto 48px;
 }
 
+/* The landing page shares a wide edge with the navigation. Articles keep
+   the narrower reading measure defined by --content-max. */
+.home .topbar { margin-bottom: 0; }
+.home main { max-width: var(--wide); margin: 0 auto; }
+.intro {
+  display: grid; grid-template-columns: 1.07fr 1fr; align-items: center;
+  gap: 5%; padding: clamp(50px, 5.4vw, 82px) 0;
+}
+.intro > *, .wide-block > * { min-width: 0; }
+.intro h1 {
+  font: 700 clamp(48px, 5.85vw, 78px)/1.015 var(--font-display);
+  letter-spacing: -.043em;
+}
+.intro h1 span, .wide-block h2 span { color: var(--brand); }
+.intro p {
+  font: 400 clamp(19px, 1.6vw, 22px)/1.42 var(--font-display);
+  color: var(--fg-muted); margin: 24px 0 28px; max-width: 510px; text-wrap: pretty;
+}
+.stack-diagram { display: block; }
+.stack-diagram img { width: 100%; height: auto; display: block; }
+.intro-links { display: flex; align-items: center; gap: 26px; }
+.intro-links a { display: inline-flex; align-items: center; gap: 8px; font: 600 17px var(--font-display); text-decoration: none; min-height: 44px; }
+.intro-links a:first-child { color: var(--action); }
+.intro-links a:last-child { color: var(--fg-muted); font-weight: 500; }
+.intro-links a:hover { text-decoration: underline; }
+.wide-block {
+  max-width: none; margin: 0; padding: 64px 0; border-top: 1px solid var(--rule);
+  display: grid; grid-template-columns: 2fr 3fr; gap: 9%;
+  overflow-wrap: anywhere;
+}
+.wide-block h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1.12; letter-spacing: -.03em; }
+.wide-block h3:first-child { margin-top: 0; }
+.wide-block p { line-height: 1.6; color: var(--fg-muted); }
+.wide-block .eyebrow { color: var(--action); font-weight: 500; }
+.wide-block a { text-decoration-color: currentColor; }
+.wide-block code { font: .89em var(--font-mono); color: var(--fg); }
+.wide-block summary { cursor: pointer; font-weight: 500; padding: 12px 0; }
+.wide-block details { border-top: 1px solid var(--rule); }
+.wide-block .tool-table { table-layout: fixed; }
+.tool-table th:first-child { width: 33%; }
+#customize { margin-bottom: 16px; }
+#customize label { display: inline-block; font-weight: 500; margin-right: 12px; }
+#app-name { font: 16px var(--font-mono); padding: 10px 12px; max-width: 100%; min-height: 44px; border-radius: 6px; color: var(--fg); background: var(--bg); border: 1px solid var(--fg-muted); }
+#name-error { color: var(--action); margin-top: 8px; }
+.layers { display: grid; grid-template-columns: max-content 1fr; gap: 18px 28px; margin-bottom: 28px; }
+.layers dt { font: 500 16px/1.6 var(--font-mono); }
+.community { border-top: 2px solid var(--fg); }
 pre.terminal {
-  font-family: var(--font-mono); font-size: 15px; line-height: 1.6;
-  background: var(--fg); color: var(--bg); padding: 24px; border-radius: 4px;
-  overflow-x: auto; margin: 0 auto 64px; white-space: pre;
-  max-width: var(--content-max);
-  position: relative;
+  position: relative; font: 14px/1.7 var(--font-mono);
+  background: #1b1c1a; color: #fafaf8; padding: 20px; border-radius: 8px;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; margin: 0 0 18px;
 }
-pre.terminal .prompt { color: var(--fg-muted); user-select: none; }
-pre.terminal .ok { color: #5a8d6e; }
-pre.terminal .num { color: #d4a534; }
-pre.terminal .total { color: var(--bg); font-weight: 500; }
-/* Selection inside terminals: invert back so text stays readable. Need both selectors:
-   `::selection` (no space) for direct text inside <pre>, ` ::selection` (space) for spans. */
-pre.terminal::selection,
-pre.terminal ::selection { background: var(--bg); color: var(--fg); }
+pre.terminal code { font: inherit; color: inherit; }
+pre.install { padding-left: 38px; margin-bottom: 10px; }
+pre.install::before { content: "$"; position: absolute; left: 16px; color: #ff9159; }
+pre.terminal:has(.copy-btn) { padding-right: 92px; }
+pre.terminal::selection, pre.terminal ::selection { background: #fafaf8; color: #111; }
+.copy-btn {
+  position: absolute; top: 10px; right: 9px; min-height: 44px; min-width: 66px;
+  display: inline-flex; justify-content: center; align-items: center;
+  background: #333431; color: #fff; border: 1px solid #555650; border-radius: 6px;
+  font: 500 13px/1 var(--font-mono); padding: 0 8px; cursor: pointer; user-select: none;
+}
+.copy-btn:hover { background: #474944; }
+@media (max-width: 1120px) {
+  .intro { grid-template-columns: 1.18fr 1fr; gap: 3%; }
 
-/* Copy button — auto-injected by inline JS for any <pre class="terminal" data-copy="..."> */
-pre.terminal .copy-btn {
-  position: absolute; top: 10px; right: 10px;
-  font-family: var(--font-mono); font-size: 12px; line-height: 1;
-  background: transparent; color: var(--bg);
-  border: 1px solid var(--bg); border-radius: 3px;
-  padding: 5px 10px; cursor: pointer;
-  opacity: 0.45; user-select: none;
-  transition: opacity 100ms ease, background 100ms ease, color 100ms ease;
 }
-pre.terminal:hover .copy-btn { opacity: 0.8; }
-pre.terminal .copy-btn:hover,
-pre.terminal .copy-btn:focus-visible { opacity: 1; background: var(--bg); color: var(--fg); }
-pre.terminal .copy-btn[data-state="copied"] { opacity: 1; }
+@media (max-width: 880px) {
+  .intro { grid-template-columns: 1fr; gap: 24px; padding: 42px 0; }
+  .intro h1 { font-size: clamp(39px, 12.35vw, 73px); }
+  .intro p { margin: 18px 0 22px; max-width: 620px; }
+  .stack-diagram { width: min(100%, 390px); justify-self: center; }
+  .wide-block { grid-template-columns: 1fr; padding: 40px 0; gap: 12px; }
+  .wide-block h2 { margin-bottom: 16px; }
+}
+@media (max-width: 600px) {
+  pre.terminal { font-size: 14px; padding: 15px; }
+  pre.terminal:has(.copy-btn) { padding: 15px 15px 64px; }
+  pre.install, pre.install:has(.copy-btn) { padding-left: 28px; }
+  pre.install::before { left: 10px; }
+  pre.install:has(.copy-btn) { padding-bottom: 60px; }
+  .copy-btn { top: auto; bottom: 8px; right: 10px; }
+  .intro-links { gap: 18px; }
+  .intro-links a { font-size: 16px; gap: 4px; }
+  .layers { display: block; }
+  .layers dd { margin: 6px 0 20px; }
+  #customize label { display: block; margin-bottom: 6px; }
+  #app-name { width: 100%; }
+  .tool-table th, .tool-table td { padding: 8px 5px; }
+}
+
 
 h2 {
   font-family: var(--font-display); font-weight: 700; font-size: 32px;
@@ -136,18 +198,6 @@ section a {
   text-decoration-color: var(--rule); text-underline-offset: 3px;
 }
 section a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-ol.steps { list-style: none; counter-reset: step; }
-ol.steps li {
-  counter-increment: step; position: relative; padding-left: 40px;
-  margin-bottom: 24px;
-}
-ol.steps li::before {
-  content: counter(step) ".";
-  position: absolute; left: 0; top: 0;
-  font-family: var(--font-mono); font-size: 17px; color: var(--fg-muted);
-}
-ol.steps strong { font-weight: 500; }
 
 ul.pushbacks { list-style: none; }
 ul.pushbacks li {

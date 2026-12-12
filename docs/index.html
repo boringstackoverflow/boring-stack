@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Boring Stack: Build web apps the boring way.</title>
-<meta name="description" content="Give your AI coding agent better defaults. Go, SQLite, Litestream, Caddy, systemd, a $5 VPS — plus a project generator, templates, and weekly build notes.">
+<meta name="description" content="Generate a tested Go web app, add SQLite and deploy one binary on a VPS. Get the open-source CLI, AI skill, deployment templates and Boring Stack Weekly.">
 <link rel="canonical" href="https://boringstack.org/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 
 <meta property="og:title" content="Boring Stack: Build web apps the boring way.">
-<meta property="og:description" content="Give your AI coding agent better defaults. Go, SQLite, Litestream, Caddy, systemd, a $5 VPS — plus a project generator, templates, and weekly build notes.">
+<meta property="og:description" content="Generate a tested Go web app, add SQLite and deploy one binary on a VPS. Get the open-source CLI, AI skill, deployment templates and Boring Stack Weekly.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://boringstack.org/">
 <meta property="og:site_name" content="Boring Stack">
@@ -24,20 +24,21 @@
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Boring Stack: Build web apps the boring way.">
-<meta name="twitter:description" content="Give your AI coding agent better defaults. Go, SQLite, Litestream, Caddy, systemd, a $5 VPS — plus a project generator, templates, and weekly build notes.">
+<meta name="twitter:description" content="Generate a tested Go web app, add SQLite and deploy one binary on a VPS. Get the open-source CLI, AI skill, deployment templates and Boring Stack Weekly.">
 <meta name="twitter:image" content="https://boringstack.org/og-image.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<link rel="alternate" type="application/rss+xml" title="Boring Stack Weekly" href="feed.xml">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "Boring Stack",
-  "description": "Give your AI coding agent better defaults. Go, SQLite, Litestream, Caddy, systemd, a $5 VPS — plus a project generator, templates, and weekly build notes.",
+  "description": "Generate a tested Go web app, add SQLite and deploy one binary on a VPS. Get the open-source CLI, AI skill, deployment templates and Boring Stack Weekly.",
   "url": "https://boringstack.org/",
   "codeRepository": "https://github.com/boringstackoverflow/boring-stack",
   "programmingLanguage": ["Go", "Shell"],
@@ -47,7 +48,7 @@
 }
 </script>
 </head>
-<body>
+<body class="home">
 
 <nav class="topbar" aria-label="Primary">
   <a class="nameplate" href="./"><img src="favicon-32x32.png" alt="" width="30" height="30">Boring Stack</a>
@@ -65,28 +66,23 @@
   </div>
 </nav>
 
-<p class="eyebrow">give your AI coding agent better defaults</p>
-<h1 class="hero">Build web apps the boring way<span class="dot">.</span></h1>
+<main>
+  <header class="intro">
+    <div>
+      <h1>Build web apps<br>the boring way<span>.</span></h1>
+      <p>Start with a tested Go app. Ship one binary to a VPS. Get the open-source CLI, deployment templates and AI coding skill.</p>
+      <pre id="install" class="terminal install" aria-label="user-level install" data-copy-event="install_copy" data-copy="curl -fsSL https://boringstack.org/install.sh | bash"><code>curl -fsSL https://boringstack.org<wbr>/install.sh | bash</code></pre>
+      <div class="intro-links">
+        <a href="#quickstart">Get started <span aria-hidden="true">↓</span></a>
+        <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/docs/install.sh">Inspect installer <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+    <a class="stack-diagram" href="#stack" aria-label="Explore the stack, from Go and SQLite to a Linux VPS">
+      <img src="assets/stack.svg" width="530" height="425" alt="">
+    </a>
+  </header>
 
-<p class="subhead">An open-source project generator, AI coding skill, battle-tested templates, and a weekly field note for builders who want their software to stay legible. Go, SQLite, Litestream, Caddy, systemd, a $5 VPS.</p>
-
-<pre class="terminal" aria-label="cost summary">
-<span class="prompt">$</span> boringstack cost --last 30d
-hetzner cx22          <span class="num">$4.59</span>
-cloudflare r2         <span class="num">$0.12</span>
-boringstack.org dns   <span class="num">$1.25</span>
-resend (free tier)    <span class="num">$0.00</span>
-────────────────────────────
-<span class="total">total                 $5.96/mo</span>
-</pre>
-
-<section>
-  <h2>The movement</h2>
-  <p>Boring Stack is for builders who would rather ship a small, understandable system than rent a distributed platform before the product earns it. The movement is the public practice: publish the defaults, publish the costs, publish the failures, and make the simple path easier to choose next time.</p>
-  <p>The newsletter keeps those defaults honest by showing how they hold up in real products built by people running the stack.</p>
-</section>
-
-<section id="newsletter">
+  <section id="newsletter">
   <h2>Join the movement</h2>
 
   <div class="signup primary">
@@ -112,51 +108,50 @@ resend (free tier)    <span class="num">$0.00</span>
   </div>
 </section>
 
-<section>
-  <h2>What this is</h2>
-  <ol class="steps">
-    <li><strong>The CLI.</strong> Run <code>boringstack new myapp</code> and get a working, tested Go app with the stack decisions and deploy files checked in. Run <code>boringstack dev</code> to see it and <code>boringstack deploy</code> when the VPS is ready.</li>
-    <li><strong>The skill.</strong> Ask your coding agent to build a product using Boring Stack. It runs a five-question fit check, starts from the same canonical scaffold, then adds the actual product slice. Pushes back on Postgres, Vercel, ORMs, Docker, and microservices when they don't fit. Always defers to your call.</li>
-    <li><strong>The templates.</strong> The exact <code>deploy.sh</code>, <code>Caddyfile</code>, <code>app.service</code>, and Litestream config used in real production. Drop them in, replace the hostnames, ship. Zero magic.</li>
-    <li><strong>The manifesto.</strong> Seven principles for shipping software that stays out of your way. Quote it, link it, fork it. <a href="manifesto.html">Read the manifesto.</a></li>
-    <li><strong>The movement.</strong> A weekly newsletter on how to build with Boring Stack: real costs, boring decisions, restore drills, launch notes, template changes, and war stories from people running the stack.</li>
-  </ol>
-</section>
 
-<section id="quickstart">
-  <h2>Install</h2>
 
-  <p>Give your AI coding agent better defaults. One line, works with every major AI coding tool.</p>
+  <section id="quickstart" class="wide-block">
+    <div>
+      <p class="eyebrow">Quickstart</p>
+      <h2>Run your first app<span>.</span></h2>
+      <p>Run the <a href="#install">install command above</a> with Bash, curl, Git and Go 1.22 or newer. The installer builds the CLI in <code>~/.local/bin</code> and adds the skill to supported agents.</p>
+      <p>Already working in a repo? <a href="#agent">Add the skill to that project</a>.</p>
+    </div>
+    <div>
+      <div id="customize" hidden>
+        <label for="app-name">Project name</label>
+        <input id="app-name" type="text" required pattern="[A-Za-z][A-Za-z0-9_\-]*" maxlength="60" value="myapp" spellcheck="false" autocomplete="off" autocapitalize="none" aria-describedby="name-error">
+        <p id="name-error" role="status" hidden>Start with a letter. Use only letters, digits, hyphens or underscores.</p>
+      </div>
+      <pre class="terminal" id="run-app" aria-label="project commands" data-copy="boringstack new myapp &amp;&amp;&#10;cd ./myapp &amp;&amp;&#10;boringstack dev"><code>boringstack new myapp &amp;&amp;
+cd ./myapp &amp;&amp;
+boringstack dev</code></pre>
+      <p>The generator formats, tests and builds your app. Visit <code>localhost:8080</code> to see it, then try <code>/healthz</code>.</p>
+      <details>
+        <summary>What files will I get?</summary>
+        <p>Preview the file list with <code>boringstack new myapp --dry-run</code>. The starter includes a Go web server, tests, an HTML template, CSS, a stack decision record and deployment files. You can add SQLite when your app needs storage.</p>
+        <p><a href="https://github.com/boringstackoverflow/boring-stack/tree/main/scaffold/base">Browse the scaffold ↗</a></p>
+      </details>
+      <details>
+        <summary>Command not found?</summary>
+        <p>Check <code>go version</code>. If you installed Go after the skill, rerun the installer. Make sure <code>~/.local/bin</code> is on your PATH. For the current shell, run</p>
+        <pre class="terminal" aria-label="shell path" data-copy='export PATH="$HOME/.local/bin:$PATH"'><code>export PATH="$HOME/.local/bin:$PATH"</code></pre>
+      </details>
+    </div>
+  </section>
 
-  <pre class="terminal" aria-label="user-level install"
-       data-copy="curl -fsSL https://boringstack.org/install.sh | bash">
-<span class="prompt">$</span> curl -fsSL https://boringstack.org/install.sh | bash
-</pre>
-
-  <p>That clones the repo to <code>~/.boring-stack</code>, builds the CLI into <code>~/.local/bin</code> when Go 1.22+ is available, and wires the skill into tools that have a user-level config. Then make the idea concrete:</p>
-
-  <pre class="terminal" aria-label="create a Boring Stack app">
-<span class="prompt">$</span> boringstack new expense-tracker
-Created expense-tracker (19 files).
-→ go test ./...       <span class="num">ok</span>
-→ go build .          <span class="num">ok</span>
-
-<span class="prompt">$</span> cd expense-tracker &amp;&amp; boringstack dev
-→ running <span class="total">http://localhost:8080</span>
-</pre>
-
-  <p>Or tell your coding agent: <code>Build me an expense-tracking SaaS using Boring Stack.</code> The agent starts from the same scaffold and adds a complete feature slice instead of another abstract stack recommendation.</p>
-
-  <p>For tools that only support per-project rules, run this from inside any project where you want the boring stack defaults:</p>
-
-  <pre class="terminal" aria-label="project-level install"
-       data-copy="curl -fsSL https://boringstack.org/add.sh | bash">
-<span class="prompt">$</span> curl -fsSL https://boringstack.org/add.sh | bash
-</pre>
-
-  <p>Auto-detects your project's existing AI tool configs and drops the right file in each. Falls back to <code>AGENTS.md</code> (the portable convention) if nothing's set up yet.</p>
-
-  <details class="install-tools">
+  <section id="agent" class="wide-block">
+    <div>
+      <p class="eyebrow">AI coding skill</p>
+      <h2>Use your own agent<span>.</span></h2>
+      <p>In Claude Code, run <code>/boring-stack</code>. In other agents, ask for a feature using Boring Stack. The skill checks whether a single server fits your app before it starts building.</p>
+      <p><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/SKILL.md">Read the skill ↗</a></p>
+    </div>
+    <div>
+      <h3>Add rules to an existing project</h3>
+      <p>From your project directory, run the <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/docs/add.sh">project installer</a>. It detects your tools and falls back to <code>AGENTS.md</code>. Review any existing rules first, since it replaces some tool files.</p>
+      <pre class="terminal" aria-label="project-level install" data-copy-event="install_copy" data-copy="curl -fsSL https://boringstack.org/add.sh | bash"><code>curl -fsSL https://boringstack.org<wbr>/add.sh | bash</code></pre>
+      <details class="install-tools">
     <summary>What gets written, per tool</summary>
     <table class="tool-table">
       <thead><tr><th>Tool</th><th>File written</th></tr></thead>
@@ -177,57 +172,40 @@ Created expense-tracker (19 files).
     </table>
     <p class="tip">Force a specific tool: <code>… | bash -s -- --tool cursor</code>. Update later by re-running either install command — both are idempotent.</p>
   </details>
+      <h3>Try this prompt</h3>
+      <pre class="terminal" aria-label="agent prompt" data-copy="Build an expense tracker using Boring Stack. Let me add an expense and see this month’s total. Store the entries in SQLite and test the calculation."><code>Build an expense tracker using Boring Stack. Let me add an expense and see this month’s total. Store the entries in SQLite and test the calculation.</code></pre>
+    </div>
+  </section>
 
-  <p class="tip">tip: the skill is MIT and stays MIT. Use it, fork it, ignore it, write a better one.</p>
-</section>
+  <section id="stack" class="wide-block">
+    <div>
+      <p class="eyebrow">Architecture</p>
+      <h2>One server, end to end<span>.</span></h2>
+      <p>A good fit for small teams with modest writes and one region. If you need writes in several regions or many concurrent writers, <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/SKILL.md">check the trade-offs</a> before committing.</p>
+      <p><a href="manifesto.html">Read the seven principles →</a></p>
+    </div>
+    <div>
+      <dl class="layers">
+        <dt>Go</dt>
+        <dd>Serve HTML and HTTP from one binary. <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/deploy.sh">Deploy over SSH ↗</a></dd>
+        <dt>SQLite</dt>
+        <dd>Keep application data on local disk. Replicate off-site with <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/litestream.yml">Litestream ↗</a> and its <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/litestream.service">service unit ↗</a>.</dd>
+        <dt>Linux VPS</dt>
+        <dd>Use <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/Caddyfile">Caddy ↗</a> for HTTPS and <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/app.service">systemd ↗</a> for restarts. Check your setup with <code>boringstack doctor --deploy</code>.</dd>
+      </dl>
+      <p>In May 2026 we ran two apps on one server for <a href="issues/2026-05-30-the-cloud-bill-is-an-architecture-review.html">$5.96 a month</a>. See <a href="showcase.html">what other projects cost</a>.</p>
+      <p>Need scheduled restore drills? <a href="https://api.boringstack.org/r/borela?utm_campaign=home">Borela</a> is our paid service for checking that backups actually restore.</p>
+    </div>
+  </section>
 
-<section>
-  <h2>Give your AI coding agent better defaults</h2>
-  <ul class="pushbacks">
-    <li>
-      <span class="reflex">Postgres</span>
-      <span><span class="pick">SQLite + WAL + Litestream</span><span class="why">10k+ writes/sec on a $5 VPS. Continuous backup to R2 for $0.50/mo. Migration to Postgres later is <code>pgloader</code> + a connection string.</span></span>
-    </li>
-    <li>
-      <span class="reflex">Vercel</span>
-      <span><span class="pick">Hetzner + Caddy</span><span class="why">$5/mo at every scale. Caddy auto-handles HTTPS via Let's Encrypt. No certbot, no cron, no nginx.</span></span>
-    </li>
-    <li>
-      <span class="reflex">Prisma / GORM</span>
-      <span><span class="pick">stdlib + sqlc</span><span class="why">Type-safe Go generated from <code>.sql</code> files. No runtime layer. Read your own queries.</span></span>
-    </li>
-    <li>
-      <span class="reflex">Docker / K8s</span>
-      <span><span class="pick">systemd + one binary</span><span class="why">Already on every Linux box. <code>Restart=on-failure</code> is one line. <code>journalctl</code> is your log aggregator.</span></span>
-    </li>
-    <li>
-      <span class="reflex">Microservices</span>
-      <span><span class="pick">Go monolith with internal packages</span><span class="why">Compiler-enforced module boundaries. Extract behind HTTP later when team and traffic actually demand it.</span></span>
-    </li>
-    <li>
-      <span class="reflex">React + Vite + Tailwind</span>
-      <span><span class="pick">html/template + htmx + a single CSS file</span><span class="why">HTML over the wire — the Rails 7 / Hotwire bet, in Go form. One <code>&lt;script&gt;</code> tag (htmx from a pinned CDN, swap to self-hosted any time), no build step, no <code>node_modules</code>. Companion JS (Alpine, Stimulus, vanilla) picked by interactivity need. Full SPA toolchain stays in scope when the product genuinely needs one (Figma/Linear class); backend stays boring.</span></span>
-    </li>
-  </ul>
-</section>
-
-<section>
-  <h2>Templates</h2>
-  <p>The configs the skill ships with. Each one is derived from real production use, lightly edited to use placeholder hostnames.</p>
-  <ul class="pushbacks">
-    <li><span class="pick"><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/deploy.sh">deploy.sh</a></span><span class="why">10 lines. build, scp, restart, healthz.</span></li>
-    <li><span class="pick"><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/Caddyfile">Caddyfile</a></span><span class="why">8 lines. Auto-HTTPS reverse proxy.</span></li>
-    <li><span class="pick"><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/app.service">app.service</a></span><span class="why">22 lines. Hardened systemd unit with NoNewPrivileges, ProtectSystem=strict, ReadWritePaths scoped.</span></li>
-    <li><span class="pick"><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/litestream.service">litestream.service</a></span><span class="why">15 lines. Continuous SQLite replication to R2.</span></li>
-    <li><span class="pick"><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/templates/litestream.yml">litestream.yml</a></span><span class="why">10 lines. R2 destination, env-var secrets.</span></li>
-  </ul>
-</section>
-
-<section>
-  <h2>When you'd rather sleep through Saturday</h2>
-  <p>Everything above is free and stays MIT. The one thing we sell is the part none of it does for you: <a href="https://api.boringstack.org/r/borela?utm_campaign=home">Borela</a> restores your database from its replica on a schedule, checks it, and tells you when it fails. A backup you have never restored is a guess.</p>
-  <p>That is <a href="manifesto.html#p7">principle 7</a>, run as a service instead of as a good intention.</p>
-</section>
+  <section class="wide-block community">
+    <div><p class="eyebrow">Open source · MIT</p><h2>Build with us<span>.</span></h2></div>
+    <div>
+      <p><a href="https://github.com/boringstackoverflow/boring-stack/blob/main/CONTRIBUTING.md">Make a contribution ↗</a> to the CLI, templates or agent rules. If the defaults failed you, <a href="https://github.com/boringstackoverflow/boring-stack/issues/new/choose">tell us where ↗</a>.</p>
+      <p>Already shipped? <a href="showcase.html#submit">Share your project →</a></p>
+    </div>
+  </section>
+</main>
 
 <footer>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>
@@ -256,6 +234,7 @@ Created expense-tracker (19 files).
 -->
 <script src="analytics.js"></script>
 <script src="copy.js"></script>
+<script src="quickstart.js"></script>
 
 <script>
 // Fallbacks in case analytics.js was blocked, 404'd, or threw. The features
