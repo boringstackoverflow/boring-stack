@@ -8,9 +8,10 @@
   --surface: #f2f2ec; --action: #b73e0b; --brand: #df501b;
 }
 @media (prefers-color-scheme: dark) {
+  .topbar .nameplate img { filter: invert(1); }
   :root {
     --surface: #1d1d1a; --action: #ff9264; --brand: #ff753f;
-    --bg: #111110; --fg: #f0eee6; --fg-muted: #8a8a82;
+    --bg: #111110; --fg: #f0eee6; --fg-muted: #aaa9a0;
     --rule: #2a2926; --accent: #e26534; --ok: #5a8d6e; --warn: #d4a534;
   }
 }
@@ -154,9 +155,8 @@ pre.terminal::selection, pre.terminal ::selection { background: #fafaf8; color: 
   font: 500 13px/1 var(--font-mono); padding: 0 8px; cursor: pointer; user-select: none;
 }
 .copy-btn:hover { background: #474944; }
-@media (max-width: 1120px) {
+@media (max-width: 1240px) {
   .intro { grid-template-columns: 1.18fr 1fr; gap: 3%; }
-
 }
 @media (max-width: 880px) {
   .intro { grid-template-columns: 1fr; gap: 24px; padding: 42px 0; }

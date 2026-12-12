@@ -143,26 +143,26 @@ boringstack dev</code></pre>
       <p>From your project directory, run the <a href="https://github.com/boringstackoverflow/boring-stack/blob/main/docs/add.sh">project installer</a>. It detects your tools and falls back to <code>AGENTS.md</code>. Review any existing rules first, since it replaces some tool files.</p>
       <pre class="terminal" aria-label="project-level install" data-copy-event="install_copy" data-copy="curl -fsSL https://boringstack.org/add.sh | bash"><code>curl -fsSL https://boringstack.org<wbr>/add.sh | bash</code></pre>
       <details class="install-tools">
-    <summary>What gets written, per tool</summary>
-    <table class="tool-table">
-      <thead><tr><th>Tool</th><th>File written</th></tr></thead>
-      <tbody>
-        <tr><td>Boring Stack CLI</td><td><code>~/.local/bin/boringstack</code></td></tr>
-        <tr><td>Claude Code</td><td><code>~/.claude/skills/boring-stack/SKILL.md</code> (user) or <code>.claude/skills/boring-stack/SKILL.md</code> (project)</td></tr>
-        <tr><td>Codex CLI (OpenAI)</td><td><code>~/.codex/instructions.md</code> (appended)</td></tr>
-        <tr><td>Cursor</td><td><code>.cursor/rules/boring-stack.mdc</code></td></tr>
-        <tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code> (appended)</td></tr>
-        <tr><td>Cline</td><td><code>.clinerules</code></td></tr>
-        <tr><td>Continue.dev</td><td><code>.continuerules</code></td></tr>
-        <tr><td>Aider</td><td><code>CONVENTIONS.md</code> (appended)</td></tr>
-        <tr><td>Gemini Code Assist</td><td><code>GEMINI.md</code> (appended)</td></tr>
-        <tr><td>Windsurf</td><td><code>.windsurfrules</code></td></tr>
-        <tr><td>Zed</td><td><code>.rules</code></td></tr>
-        <tr><td>Anything else</td><td><code>AGENTS.md</code> (portable fallback)</td></tr>
-      </tbody>
-    </table>
-    <p class="tip">Force a specific tool: <code>… | bash -s -- --tool cursor</code>. Update later by re-running either install command — both are idempotent.</p>
-  </details>
+        <summary>What gets written, per tool</summary>
+        <table class="tool-table">
+          <thead><tr><th>Tool</th><th>File written</th></tr></thead>
+          <tbody>
+            <tr><td>Boring Stack CLI</td><td><code>~/.local/bin/boringstack</code></td></tr>
+            <tr><td>Claude Code</td><td><code>~/.claude/skills/boring-stack/SKILL.md</code> (user) or <code>.claude/skills/boring-stack/SKILL.md</code> (project)</td></tr>
+            <tr><td>Codex CLI (OpenAI)</td><td><code>~/.codex/instructions.md</code> (appended)</td></tr>
+            <tr><td>Cursor</td><td><code>.cursor/rules/boring-stack.mdc</code></td></tr>
+            <tr><td>GitHub Copilot</td><td><code>.github/copilot-instructions.md</code> (appended)</td></tr>
+            <tr><td>Cline</td><td><code>.clinerules</code></td></tr>
+            <tr><td>Continue.dev</td><td><code>.continuerules</code></td></tr>
+            <tr><td>Aider</td><td><code>CONVENTIONS.md</code> (appended)</td></tr>
+            <tr><td>Gemini Code Assist</td><td><code>GEMINI.md</code> (appended)</td></tr>
+            <tr><td>Windsurf</td><td><code>.windsurfrules</code></td></tr>
+            <tr><td>Zed</td><td><code>.rules</code></td></tr>
+            <tr><td>Anything else</td><td><code>AGENTS.md</code> (portable fallback)</td></tr>
+          </tbody>
+        </table>
+        <p class="tip">Force a specific tool: <code>… | bash -s -- --tool cursor</code>. Update later by re-running either install command — both are idempotent.</p>
+      </details>
       <h3>Try this prompt</h3>
       <pre class="terminal" aria-label="agent prompt" data-copy="Build an expense tracker using Boring Stack. Let me add an expense and see this month’s total. Store the entries in SQLite and test the calculation."><code>Build an expense tracker using Boring Stack. Let me add an expense and see this month’s total. Store the entries in SQLite and test the calculation.</code></pre>
     </div>
