@@ -109,3 +109,26 @@ test('an article accepts subscriptions without JavaScript, outside the email bod
   assert.equal((await request).method(), 'POST');
   await page.getByRole('heading', {name: 'Check your inbox'}).waitFor();
 });
+
+test('issue search is shareable, filters by exact issue number and recovers from zero results', async t => {
+  const { page } = await visit(t, '/issues/');
+  const matches = page.locator('.issue-list li:visible');
+  const total = await matches.count();
+  assert.ok(total > 1);
+  await page.fill('#filter', '#1');
+  assert.equal(await matches.count(), 1);
+  await page.fill('#filter', 'SQLite FTS5');
+  assert.match(page.url(), /#q=SQLite%20FTS5$/);
+  await page.reload();
+  assert.equal(await page.inputValue('#filter'), 'SQLite FTS5');
+  assert.match(await matches.first().textContent(), /FTS5/);
+  await page.fill('#filter', 'unlikely-empty-archive-query');
+  assert.equal(await matches.count(), 0);
+  assert.match(await page.innerText('#results'), /No matches/);
+  await page.click('#clear-search');
+  assert.equal(await matches.count(), total);
+  assert.equal(page.url(), site + '/issues/');
+  await matches.first().locator('a').click();
+  await page.locator('.adjacent a').first().click();
+  assert.equal(await page.locator('article').count(), 1);
+});
