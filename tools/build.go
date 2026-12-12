@@ -124,8 +124,8 @@ func buildIssues() {
 	}
 	sort.Slice(issues, func(i, j int) bool { return issues[i].Date.After(issues[j].Date) })
 
-	tIssue := template.Must(template.ParseFiles(filepath.Join(templateDir, "issue.html.tmpl")))
-	tIndex := template.Must(template.ParseFiles(filepath.Join(templateDir, "index.html.tmpl")))
+	tIssue := template.Must(template.ParseFiles(filepath.Join(templateDir, "issue.html.tmpl"), filepath.Join(templateDir, "weekly.html.tmpl")))
+	tIndex := template.Must(template.ParseFiles(filepath.Join(templateDir, "index.html.tmpl"), filepath.Join(templateDir, "weekly.html.tmpl")))
 	// Use text/template for XML so the <?xml …?> declaration and `+` in
 	// timestamps don't get HTML-escaped.
 	tFeed := texttemplate.Must(texttemplate.ParseFiles(filepath.Join(templateDir, "feed.xml.tmpl")))

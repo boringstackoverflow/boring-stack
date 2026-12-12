@@ -139,57 +139,6 @@
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/showcase" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="analytics.js"></script>
 <script src="copy.js"></script>
-<script>
-// Progressive enhancement, same shape as the newsletter form on the home page:
-// with JS we POST in the background and show inline status; without it the
-// browser follows the form's normal POST and lands on BSB's "Check your inbox"
-// page. Either path captures the submission.
-//
-// mode:'no-cors' means the response is opaque and this code cannot tell whether
-// the server succeeded. That is exactly why showcase_submitted is recorded
-// server-side, after the row lands, rather than beaconed from here.
-//
-// Its own <script> element, separate from analytics.js, so an error in one
-// can't take out the other.
-if (typeof bsEvent !== 'function') { bsEvent = function () {}; }
-if (typeof bsFirstTouch !== 'function') { bsFirstTouch = function () { return {}; }; }
-
-(function () {
-  var form = document.getElementById('showcase-form');
-  var status = document.getElementById('showcase-status');
-  if (!form || !status) return;
-  var action = form.getAttribute('action');
-  if (!action) return;
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var btn = form.querySelector('button[type=submit]');
-    var prev = btn.textContent;
-    btn.disabled = true; btn.textContent = 'sending…'; status.hidden = true;
-
-    var body = new URLSearchParams(new FormData(form));
-    try {                       // attribution is a bonus, never a precondition
-      var ft = bsFirstTouch();
-      if (ft.id) body.set('attribution_id', ft.id);
-      if (ft.src) body.set('utm_source', ft.src);
-      if (ft.campaign) body.set('utm_campaign', ft.campaign);
-      if (ft.ref) body.set('ref', ft.ref);
-    } catch (e) { /* submit unattributed rather than not at all */ }
-
-    fetch(action, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () {
-        form.reset();
-        status.textContent = "Got it — check your inbox for the confirmation link. Your project isn't in the review queue until you click it.";
-        status.hidden = false;
-      })
-      .catch(function () {
-        status.textContent = "Couldn't reach the submit endpoint. Try again, or email boringstackoverflow@gmail.com.";
-        status.hidden = false;
-      })
-      .finally(function () { btn.disabled = false; btn.textContent = prev; });
-  });
-})();
-</script>
-
+<script src="forms.js"></script>
 </body>
 </html>

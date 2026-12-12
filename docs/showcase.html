@@ -155,57 +155,6 @@
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/showcase" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="analytics.js"></script>
 <script src="copy.js"></script>
-<script>
-
-
-
-
-
-
-
-
-
-
-
-if (typeof bsEvent !== 'function') { bsEvent = function () {}; }
-if (typeof bsFirstTouch !== 'function') { bsFirstTouch = function () { return {}; }; }
-
-(function () {
-  var form = document.getElementById('showcase-form');
-  var status = document.getElementById('showcase-status');
-  if (!form || !status) return;
-  var action = form.getAttribute('action');
-  if (!action) return;
-
-  form.addEventListener('submit', function (ev) {
-    ev.preventDefault();
-    var btn = form.querySelector('button[type=submit]');
-    var prev = btn.textContent;
-    btn.disabled = true; btn.textContent = 'sending…'; status.hidden = true;
-
-    var body = new URLSearchParams(new FormData(form));
-    try {                       
-      var ft = bsFirstTouch();
-      if (ft.id) body.set('attribution_id', ft.id);
-      if (ft.src) body.set('utm_source', ft.src);
-      if (ft.campaign) body.set('utm_campaign', ft.campaign);
-      if (ft.ref) body.set('ref', ft.ref);
-    } catch (e) {   }
-
-    fetch(action, { method: 'POST', mode: 'no-cors', body: body })
-      .then(function () {
-        form.reset();
-        status.textContent = "Got it — check your inbox for the confirmation link. Your project isn't in the review queue until you click it.";
-        status.hidden = false;
-      })
-      .catch(function () {
-        status.textContent = "Couldn't reach the submit endpoint. Try again, or email boringstackoverflow@gmail.com.";
-        status.hidden = false;
-      })
-      .finally(function () { btn.disabled = false; btn.textContent = prev; });
-  });
-})();
-</script>
-
+<script src="forms.js"></script>
 </body>
 </html>

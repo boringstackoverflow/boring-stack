@@ -32,12 +32,12 @@
     <a class="repo" href="https://github.com/boringstackoverflow/boring-stack" aria-label="GitHub repository">
       <span>GitHub</span>
     </a>
-    <a class="subscribe" href="../#newsletter">Subscribe</a>
+    <a class="subscribe" href="#newsletter">Subscribe</a>
   </div>
 </nav>
 
 <h1 class="hero">Boring Stack Weekly<span class="dot">.</span></h1>
-<p class="subhead">One practical email each week on how to build with Boring Stack. <a href="../feed.xml">RSS</a> · <a href="../#newsletter">subscribe by email</a>.</p>
+<p class="subhead">Field notes from building small web apps. <a href="#newsletter">Get the next issue</a> or <a href="../feed.xml">follow via RSS</a>.</p>
 
 <section>
   <ol class="issue-list">
@@ -51,13 +51,15 @@
   </ol>
 </section>
 
+{{template "weekly.html.tmpl" .}}
 <footer>
-  <span><a href="../#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
+  <span><a href="#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT</span>
 </footer>
 
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues/" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
+<script src="../forms.js"></script>
 
 </body>
 </html>

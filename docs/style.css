@@ -410,3 +410,51 @@ ul.stack-tags li {
 .signup.stacked button { justify-self: start; }
 /* Honeypot: off-screen rather than display:none, which some bots skip. */
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Newsletter. The form lives outside the article extracted by the mailer. */
+.weekly {
+  background: var(--surface); border-block: 1px solid var(--rule);
+  margin: 0 auto 60px; padding: 32px; border-radius: 8px;
+}
+.home .weekly {
+  max-width: none; margin-bottom: 0; display: grid; align-items: center;
+  grid-template-columns: 1fr 1fr; gap: 7%; padding: 36px 4%; border-radius: 10px;
+}
+.home .weekly + section { border-top: none; }
+.weekly h2 {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 10px;
+  font-size: clamp(26px, 2.3vw, 32px); letter-spacing: -.025em;
+}
+.weekly h2::before {
+  content: ""; display: block; width: 1em; height: 1em; flex: none;
+  background: var(--brand); mask: url(assets/mail.svg) center / contain no-repeat;
+}
+.weekly p { font-size: 16px; margin-bottom: 10px; max-width: 48ch; }
+.weekly a { display: inline-block; font: 600 16px/1.5 var(--font-display); text-decoration: none; color: var(--action); }
+.weekly a:hover { text-decoration: underline; }
+.weekly form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin-top: 20px; }
+.home .weekly form { margin: 0; }
+.weekly label { grid-column: 1/-1; font: 600 16px var(--font-display); }
+.weekly input {
+  background: var(--bg); color: var(--fg); font: 16px var(--font-body);
+  min-width: 0; border: 1px solid #92928a; border-radius: 6px; padding: 12px 14px;
+}
+.weekly button {
+  background: #be400d; color: white; font: 600 17px var(--font-display);
+  padding: 0 22px; min-height: 48px; cursor: pointer; border: 0; border-radius: 6px;
+}
+.weekly button:hover { background: #942e08; }
+.weekly button:disabled { cursor: progress; opacity: .78; }
+.weekly .fine-print { font-size: 14px; color: var(--fg-muted); margin: 12px 0 0; }
+.weekly .form-result:empty, .weekly .form-result:not(:empty) + .fine-print { display: none; }
+.weekly .form-result, .signup .signup-status { margin: 12px 0 0; font-size: 16px; font-weight: 500; color: var(--fg); }
+.weekly .form-result[data-state=error], .signup .signup-status[data-state=error] { color: var(--action); }
+@media (max-width: 880px) {
+  .home .weekly { display: block; max-width: var(--content-max); }
+  .home .weekly form { margin-top: 20px; }
+}
+@media (max-width: 590px) {
+  .weekly, .home .weekly { padding: 24px 18px; }
+  .weekly form { grid-template-columns: 1fr; }
+  .weekly h2 { gap: 8px; font-size: clamp(21px, 6.5vw, 28px); }
+}

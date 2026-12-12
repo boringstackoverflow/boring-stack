@@ -40,7 +40,7 @@
     <a class="repo" href="https://github.com/boringstackoverflow/boring-stack" aria-label="GitHub repository">
       <span>GitHub</span>
     </a>
-    <a class="subscribe" href="../#newsletter">Subscribe</a>
+    <a class="subscribe" href="#newsletter">Subscribe</a>
   </div>
 </nav>
 
@@ -50,13 +50,15 @@
   {{.HTMLBody}}
 </article>
 
+{{template "weekly.html.tmpl" .}}
 <footer>
-  <span><a href="./">← all issues</a> · <a href="../#newsletter">subscribe</a></span>
+  <span><a href="./">← all issues</a> · <a href="#newsletter">subscribe</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>
 </footer>
 
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
+<script src="../forms.js"></script>
 
 </body>
 </html>
