@@ -110,7 +110,7 @@ p.subhead {
 }
 .stack-diagram { display: block; }
 .stack-diagram img { width: 100%; height: auto; display: block; }
-.intro-links { display: flex; align-items: center; gap: 26px; }
+.intro-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 24px; }
 .intro-links a { display: inline-flex; align-items: center; gap: 8px; font: 600 17px var(--font-display); text-decoration: none; min-height: 44px; }
 .intro-links a:first-child { color: var(--action); }
 .intro-links a:last-child { color: var(--fg-muted); font-weight: 500; }
@@ -173,7 +173,7 @@ pre.terminal::selection, pre.terminal ::selection { background: #fafaf8; color: 
   pre.install::before { left: 10px; }
   pre.install:has(.copy-btn) { padding-bottom: 60px; }
   .copy-btn { top: auto; bottom: 8px; right: 10px; }
-  .intro-links { gap: 18px; }
+  .intro-links { gap: 0 18px; }
   .intro-links a { font-size: 16px; gap: 4px; }
   .layers { display: block; }
   .layers dd { margin: 6px 0 20px; }

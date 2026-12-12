@@ -1,4 +1,4 @@
-.PHONY: build cli test serve showcase showcase-images clean
+.PHONY: build cli starter test serve showcase showcase-images clean
 
 # Render docs/issues/*.md → docs/issues/*.html, regenerate the archive
 # index, and update docs/feed.xml. Commit the rendered output.
@@ -39,6 +39,10 @@ showcase-images:
 
 cli:
 	go build -ldflags="-X main.version=$$(git rev-parse --short HEAD 2>/dev/null || echo dev)" -o boringstack ./cmd/boringstack
+
+# Rebuild the checked-in source download after changes to scaffold/ or templates/.
+starter:
+	go test ./cmd/boringstack -run '^TestStarterDownload$$' -count=1 -args -update-starter
 
 test:
 	go test ./...
