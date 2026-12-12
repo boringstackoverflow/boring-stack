@@ -36,99 +36,108 @@
   </div>
 </nav>
 
+<main class="archive">
 <h1 class="hero">Boring Stack Weekly<span class="dot">.</span></h1>
-<p class="subhead">Field notes from building small web apps. <a href="#newsletter">Get the next issue</a> or <a href="../feed.xml">follow via RSS</a>.</p>
+<p class="subhead">Field notes from building small web apps.<br><a href="#newsletter">Get the next issue</a> · <a href="../feed.xml">RSS</a></p>
 
-<section>
-  <ol class="issue-list">
+<section aria-label="Issue archive">
+  <div id="issue-search" hidden>
+    <label for="filter">Search issues</label>
+    <input id="filter" type="search" placeholder="Try SQLite, backups or #12" autocomplete="off" aria-controls="issues">
+    <div class="search-info">
+      <span id="results" role="status"></span>
+      <button type="button" id="clear-search" hidden>Clear search</button>
+    </div>
+  </div>
+  <ol id="issues" class="issue-list">
 
     <li>
-      <a href="2026-12-01-sqlite-fts5-backfill.html"><strong>Make old rows searchable when you add SQLite FTS5</strong></a>
-      <span class="issue-meta">December 1, 2026 · issue #15</span>
+      <span class="issue-meta">#15 · <time datetime="2026-12-01">December 1, 2026</time></span>
+      <a href="2026-12-01-sqlite-fts5-backfill.html">Make old rows searchable when you add SQLite FTS5</a>
       <p class="issue-summary">Backfill and verify your FTS5 index in one migration so search finds notes saved before launch.</p>
     </li>
 
     <li>
-      <a href="2026-11-24-embedded-sqlite-dashboard.html"><strong>A private dashboard for SQLite pool waits</strong></a>
-      <span class="issue-meta">November 24, 2026 · issue #14</span>
+      <span class="issue-meta">#14 · <time datetime="2026-11-24">November 24, 2026</time></span>
+      <a href="2026-11-24-embedded-sqlite-dashboard.html">A private dashboard for SQLite pool waits</a>
       <p class="issue-summary">Embed a private page in your Go binary to see whether work queues for a SQLite connection during a slowdown.</p>
     </li>
 
     <li>
-      <a href="2026-11-10-structured-go-logs.html"><strong>Useful Go logs with the standard library</strong></a>
-      <span class="issue-meta">November 10, 2026 · issue #13</span>
+      <span class="issue-meta">#13 · <time datetime="2026-11-10">November 10, 2026</time></span>
+      <a href="2026-11-10-structured-go-logs.html">Useful Go logs with the standard library</a>
       <p class="issue-summary">Give each important operation one completion event with a precise outcome, stable fields, and deliberately limited data.</p>
     </li>
 
     <li>
-      <a href="2026-11-07-your-sqlite-database-belongs-on-the-vps.html"><strong>Your SQLite database belongs on the VPS</strong></a>
-      <span class="issue-meta">November 7, 2026 · issue #12</span>
+      <span class="issue-meta">#12 · <time datetime="2026-11-07">November 7, 2026</time></span>
+      <a href="2026-11-07-your-sqlite-database-belongs-on-the-vps.html">Your SQLite database belongs on the VPS</a>
       <p class="issue-summary">Keep the live database on persistent local disk. Back it up off-site, preserve the WAL files, and prove you can recover when the entire VPS disappears.</p>
     </li>
 
     <li>
-      <a href="2026-09-12-the-two-health-checks-a-one-vps-app-actually-needs.html"><strong>The two health checks a one-VPS app actually needs</strong></a>
-      <span class="issue-meta">September 12, 2026 · issue #11</span>
+      <span class="issue-meta">#11 · <time datetime="2026-09-12">September 12, 2026</time></span>
+      <a href="2026-09-12-the-two-health-checks-a-one-vps-app-actually-needs.html">The two health checks a one-VPS app actually needs</a>
       <p class="issue-summary">Your process is running. Your users still cannot reach it. Two small probes distinguish a healthy Go process from a working public HTTPS path.</p>
     </li>
 
     <li>
-      <a href="2026-09-01-your-backup-agent-cant-read-your-database.html"><strong>Your backup agent can&#39;t read your database</strong></a>
-      <span class="issue-meta">September 1, 2026 · issue #10</span>
+      <span class="issue-meta">#10 · <time datetime="2026-09-01">September 1, 2026</time></span>
+      <a href="2026-09-01-your-backup-agent-cant-read-your-database.html">Your backup agent can&#39;t read your database</a>
       <p class="issue-summary">A backup that runs on schedule, reports success, and copies nothing is the most expensive kind. Unix path traversal and SQLite&#39;s WAL file each produce one, and neither raises an error. Here is how to check yours in one command.</p>
     </li>
 
     <li>
-      <a href="2026-08-22-boring-stack-is-now-something-you-can-run.html"><strong>Boring Stack is now something you can run</strong></a>
-      <span class="issue-meta">August 22, 2026 · issue #9</span>
+      <span class="issue-meta">#9 · <time datetime="2026-08-22">August 22, 2026</time></span>
+      <a href="2026-08-22-boring-stack-is-now-something-you-can-run.html">Boring Stack is now something you can run</a>
       <p class="issue-summary">Generate a tested Go app and run it locally in one terminal session. The CLI turns the stack&#39;s opinions into 19 files that format, test, and build before it reports success.</p>
     </li>
 
     <li>
-      <a href="2026-08-12-the-single-go-binary-deploy.html"><strong>The single Go binary deploy</strong></a>
-      <span class="issue-meta">August 12, 2026 · issue #8</span>
+      <span class="issue-meta">#8 · <time datetime="2026-08-12">August 12, 2026</time></span>
+      <a href="2026-08-12-the-single-go-binary-deploy.html">The single Go binary deploy</a>
       <p class="issue-summary">Build one Linux binary, copy it over SSH, swap it atomically, restart systemd, and roll back when the health check fails. The entire release path is 26 executable lines.</p>
     </li>
 
     <li>
-      <a href="2026-08-08-litestream-in-30-lines.html"><strong>Litestream in 30 lines</strong></a>
-      <span class="issue-meta">August 8, 2026 · issue #7</span>
+      <span class="issue-meta">#7 · <time datetime="2026-08-08">August 8, 2026</time></span>
+      <a href="2026-08-08-litestream-in-30-lines.html">Litestream in 30 lines</a>
       <p class="issue-summary">The backup layer for a single SQLite file: one config file, one systemd unit, continuous replication to Cloudflare R2, and a restore command you should run before you need it. Eleven lines of actual configuration.</p>
     </li>
 
     <li>
-      <a href="2026-07-01-systemd-unit-files-for-go-binaries.html"><strong>systemd unit files for Go binaries</strong></a>
-      <span class="issue-meta">July 1, 2026 · issue #6</span>
+      <span class="issue-meta">#6 · <time datetime="2026-07-01">July 1, 2026</time></span>
+      <a href="2026-07-01-systemd-unit-files-for-go-binaries.html">systemd unit files for Go binaries</a>
       <p class="issue-summary">The boring runtime for a single Go binary: one service file, restart policy, journald logs, graceful shutdown, and enough sandboxing to catch dumb mistakes without inventing a platform.</p>
     </li>
 
     <li>
-      <a href="2026-05-30-the-cloud-bill-is-an-architecture-review.html"><strong>The cloud bill is an architecture review</strong></a>
-      <span class="issue-meta">May 30, 2026 · issue #5</span>
+      <span class="issue-meta">#5 · <time datetime="2026-05-30">May 30, 2026</time></span>
+      <a href="2026-05-30-the-cloud-bill-is-an-architecture-review.html">The cloud bill is an architecture review</a>
       <p class="issue-summary">Every line of the actual $5.96/mo bill that runs the boring-stack production. What each line buys, what it would cost on a platform PaaS, and what it tells you about the architecture. The bill is the blast radius in dollars.</p>
     </li>
 
     <li>
-      <a href="2026-05-19-what-broke-in-launch-week.html"><strong>What broke in launch week</strong></a>
-      <span class="issue-meta">May 19, 2026 · issue #4</span>
+      <span class="issue-meta">#4 · <time datetime="2026-05-19">May 19, 2026</time></span>
+      <a href="2026-05-19-what-broke-in-launch-week.html">What broke in launch week</a>
       <p class="issue-summary">From launch day until 48 hours ago, every newsletter signup on boringstack.org silently failed at the TLS edge. Lower bound: 49 attempts. Ceiling: unknowable. Here&#39;s the bug, the blast radius, the 3 PRs we shipped to fix it, and the 3 things we&#39;d do differently.</p>
     </li>
 
     <li>
-      <a href="2026-05-12-sqlite-is-a-database.html"><strong>SQLite is a database. Stop apologizing.</strong></a>
-      <span class="issue-meta">May 12, 2026 · issue #3</span>
+      <span class="issue-meta">#3 · <time datetime="2026-05-12">May 12, 2026</time></span>
+      <a href="2026-05-12-sqlite-is-a-database.html">SQLite is a database. Stop apologizing.</a>
       <p class="issue-summary">The full case for SQLite in production: what it actually does well, what WAL mode changes, what Litestream adds, what fails, when to switch to Postgres, and how to migrate when you do.</p>
     </li>
 
     <li>
-      <a href="2026-05-05-one-vps-one-binary-one-database.html"><strong>One VPS, one binary, one database</strong></a>
-      <span class="issue-meta">May 5, 2026 · issue #2</span>
+      <span class="issue-meta">#2 · <time datetime="2026-05-05">May 5, 2026</time></span>
+      <a href="2026-05-05-one-vps-one-binary-one-database.html">One VPS, one binary, one database</a>
       <p class="issue-summary">The Boring Stack in one sitting — what each piece is, why it&#39;s there, and what it costs. The mental model you need before you read anything else here.</p>
     </li>
 
     <li>
-      <a href="2026-05-02-why-this-exists.html"><strong>Why this exists</strong></a>
-      <span class="issue-meta">May 2, 2026 · issue #1</span>
+      <span class="issue-meta">#1 · <time datetime="2026-05-02">May 2, 2026</time></span>
+      <a href="2026-05-02-why-this-exists.html">Why this exists</a>
       <p class="issue-summary">Most projects do not need a complicated stack on day one. Boring Stack is the public default — philosophy, AI coding skill, templates, and weekly notes.</p>
     </li>
 
@@ -139,7 +148,7 @@
   <div>
     <h2 id="weekly-title">Boring Stack Weekly</h2>
     <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
-    <a href="/issues/">Browse past issues →</a>
+    <a href="../#quickstart">Try Boring Stack →</a>
   </div>
   <div>
     <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
@@ -153,6 +162,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <span><a href="#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT</span>
@@ -161,6 +171,7 @@
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues/" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
 <script src="../forms.js"></script>
+<script src="../search.js"></script>
 
 </body>
 </html>

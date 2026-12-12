@@ -44,6 +44,8 @@
   </div>
 </nav>
 
+<main>
+<a class="back-link" href="./">← All issues</a>
 <article id="newsletter-body" class="issue">
   <p class="issue-meta">September 12, 2026 · issue #11</p>
   <h1>The two health checks a one-VPS app actually needs</h1>
@@ -130,7 +132,7 @@ status=$(curl -fsS --connect-timeout 2 --max-time 5 \
   <div>
     <h2 id="weekly-title">Boring Stack Weekly</h2>
     <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
-    <a href="/issues/">Browse past issues →</a>
+    <a href="./">Browse past issues →</a>
   </div>
   <div>
     <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
@@ -144,6 +146,13 @@ status=$(curl -fsS --connect-timeout 2 --max-time 5 \
   </div>
 </section>
 
+
+<nav class="adjacent" aria-label="More issues">
+  <a href="2026-09-01-your-backup-agent-cant-read-your-database.html"><span>← Older issue</span>Your backup agent can&#39;t read your database</a>
+  <a href="2026-11-07-your-sqlite-database-belongs-on-the-vps.html"><span>Newer issue →</span>Your SQLite database belongs on the VPS</a>
+</nav>
+
+</main>
 <footer>
   <span><a href="./">← all issues</a> · <a href="#newsletter">subscribe</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>

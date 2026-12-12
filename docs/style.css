@@ -329,13 +329,38 @@ article.issue a:hover { text-decoration-color: var(--accent); }
 article.issue hr { border: none; border-top: 1px solid var(--rule); margin: 40px 0; }
 .issue-meta { color: var(--fg-muted); font-family: var(--font-mono); font-size: 14px; margin: 0 0 4px; }
 
-ol.issue-list { list-style: none; margin: 0; padding: 0; }
-ol.issue-list li { padding: 20px 0; border-bottom: 1px solid var(--rule); }
-ol.issue-list li:last-child { border-bottom: none; }
-ol.issue-list a { display: block; font-family: var(--font-display); font-size: 18px; color: var(--fg); text-decoration: none; margin-bottom: 4px; }
-ol.issue-list a:hover { color: var(--accent); }
+.archive .subhead { font-size: 21px; margin-bottom: 36px; }
+.archive .hero { letter-spacing: -.035em; margin-bottom: 14px; }
+#issue-search label { display: block; margin-bottom: 8px; font-weight: 500; }
+#filter {
+  padding: 12px 14px; font: 17px var(--font-body); width: 100%;
+  color: var(--fg); background: var(--bg); border: 1px solid var(--fg-muted); border-radius: 6px;
+}
+.search-info {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  font: 14px/1.4 var(--font-mono); color: var(--fg-muted); min-height: 50px;
+}
+#clear-search {
+  flex: none; font: inherit; color: var(--action); background: transparent;
+  border: none; cursor: pointer; padding: 12px 0; min-height: 44px; text-decoration: underline;
+}
+ol.issue-list { list-style: none; }
+ol.issue-list li { position: relative; padding: 24px 0; border-top: 1px solid var(--rule); }
+ol.issue-list a {
+  display: block; font: 600 clamp(21px, 3vw, 26px)/1.2 var(--font-display);
+  letter-spacing: -.015em; text-decoration: none; margin-top: 8px;
+}
+ol.issue-list a::after { position: absolute; inset: 0; content: ""; }
+ol.issue-list a:hover { color: var(--action); text-decoration: underline; }
 ol.issue-list .issue-meta { display: block; }
-ol.issue-list .issue-summary { color: var(--fg-muted); margin: 8px 0 0; font-size: 15px; }
+ol.issue-list .issue-summary { color: var(--fg-muted); margin: 10px 0 0; font-size: 17px; }
+.back-link, .adjacent { display: flex; max-width: var(--content-max); margin: 0 auto; }
+.back-link { align-items: center; min-height: 44px; font-weight: 500; }
+.adjacent { gap: 20px 40px; margin-bottom: 56px; }
+.adjacent a { flex: 1; font: 600 21px/1.25 var(--font-display); color: var(--fg); text-decoration: none; }
+.adjacent a:hover { color: var(--action); text-decoration: underline; }
+.adjacent span { display: block; font: 14px var(--font-mono); color: var(--fg-muted); margin-bottom: 6px; }
+@media (max-width: 560px) { .adjacent { flex-direction: column; } }
 
 /* ── Showcase ─────────────────────────────────────────────────────────────
    Two columns of cards inside the same 720px measure as the hero, so the grid

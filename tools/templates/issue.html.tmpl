@@ -44,13 +44,22 @@
   </div>
 </nav>
 
+<main>
+<a class="back-link" href="./">← All issues</a>
 <article id="newsletter-body" class="issue">
   <p class="issue-meta">{{.DateHuman}} · issue #{{.Number}}</p>
   <h1>{{.Title}}</h1>
   {{.HTMLBody}}
 </article>
 
-{{template "weekly.html.tmpl" .}}
+{{template "weekly.html.tmpl" "issue"}}
+{{if or .Older .Newer}}
+<nav class="adjacent" aria-label="More issues">
+{{with .Older}}  <a href="{{.Slug}}.html"><span>← Older issue</span>{{.Title}}</a>{{end}}
+{{with .Newer}}  <a href="{{.Slug}}.html"><span>Newer issue →</span>{{.Title}}</a>{{end}}
+</nav>
+{{end}}
+</main>
 <footer>
   <span><a href="./">← all issues</a> · <a href="#newsletter">subscribe</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>

@@ -36,22 +36,32 @@
   </div>
 </nav>
 
+<main class="archive">
 <h1 class="hero">Boring Stack Weekly<span class="dot">.</span></h1>
-<p class="subhead">Field notes from building small web apps. <a href="#newsletter">Get the next issue</a> or <a href="../feed.xml">follow via RSS</a>.</p>
+<p class="subhead">Field notes from building small web apps.<br><a href="#newsletter">Get the next issue</a> · <a href="../feed.xml">RSS</a></p>
 
-<section>
-  <ol class="issue-list">
+<section aria-label="Issue archive">
+  <div id="issue-search" hidden>
+    <label for="filter">Search issues</label>
+    <input id="filter" type="search" placeholder="Try SQLite, backups or #12" autocomplete="off" aria-controls="issues">
+    <div class="search-info">
+      <span id="results" role="status"></span>
+      <button type="button" id="clear-search" hidden>Clear search</button>
+    </div>
+  </div>
+  <ol id="issues" class="issue-list">
 {{range .Issues}}
     <li>
-      <a href="{{.Slug}}.html"><strong>{{.Title}}</strong></a>
-      <span class="issue-meta">{{.DateHuman}} · issue #{{.Number}}</span>
+      <span class="issue-meta">#{{.Number}} · <time datetime="{{.DateISO}}">{{.DateHuman}}</time></span>
+      <a href="{{.Slug}}.html">{{.Title}}</a>
       {{if .Summary}}<p class="issue-summary">{{.Summary}}</p>{{end}}
     </li>
 {{end}}
   </ol>
 </section>
 
-{{template "weekly.html.tmpl" .}}
+{{template "weekly.html.tmpl" "archive"}}
+</main>
 <footer>
   <span><a href="#newsletter">subscribe</a> · <a href="../feed.xml">rss</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT</span>
@@ -60,6 +70,7 @@
 <noscript><img src="https://api.boringstack.org/v1/px.gif?p=/issues/" alt="" width="1" height="1" style="position:absolute"></noscript>
 <script src="../analytics.js"></script>
 <script src="../forms.js"></script>
+<script src="../search.js"></script>
 
 </body>
 </html>

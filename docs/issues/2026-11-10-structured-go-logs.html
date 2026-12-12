@@ -44,6 +44,8 @@
   </div>
 </nav>
 
+<main>
+<a class="back-link" href="./">← All issues</a>
 <article id="newsletter-body" class="issue">
   <p class="issue-meta">November 10, 2026 · issue #13</p>
   <h1>Useful Go logs with the standard library</h1>
@@ -103,7 +105,7 @@ func SaveResult(ctx context.Context, log *slog.Logger,
   <div>
     <h2 id="weekly-title">Boring Stack Weekly</h2>
     <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
-    <a href="/issues/">Browse past issues →</a>
+    <a href="./">Browse past issues →</a>
   </div>
   <div>
     <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
@@ -117,6 +119,13 @@ func SaveResult(ctx context.Context, log *slog.Logger,
   </div>
 </section>
 
+
+<nav class="adjacent" aria-label="More issues">
+  <a href="2026-11-07-your-sqlite-database-belongs-on-the-vps.html"><span>← Older issue</span>Your SQLite database belongs on the VPS</a>
+  <a href="2026-11-24-embedded-sqlite-dashboard.html"><span>Newer issue →</span>A private dashboard for SQLite pool waits</a>
+</nav>
+
+</main>
 <footer>
   <span><a href="./">← all issues</a> · <a href="#newsletter">subscribe</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT / <a href="mailto:hello@boringstack.org">hello@boringstack.org</a></span>

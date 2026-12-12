@@ -2,7 +2,7 @@
   <div>
     <h2 id="weekly-title">Boring Stack Weekly</h2>
     <p>One practical email a week on running Go and SQLite in production. Real costs, deploys and recovery drills.</p>
-    <a href="/issues/">Browse past issues →</a>
+    {{if eq . "archive"}}<a href="../#quickstart">Try Boring Stack →</a>{{else}}<a href="./">Browse past issues →</a>{{end}}
   </div>
   <div>
     <form id="signup-form" action="https://api.boringstack.org/v1/newsletter/subscribe" method="post" target="_top">
