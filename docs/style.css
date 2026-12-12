@@ -268,12 +268,12 @@ ul.pushbacks .why { display: block; color: var(--fg-muted); font-size: 15px; mar
   font-family: var(--font-mono); font-size: 14px; color: var(--fg-muted);
   display: block; margin-bottom: 8px;
 }
-.principles h3 {
+.principles h2 {
   font-family: var(--font-display); font-weight: 700; font-size: 28px;
   line-height: 1.2; margin: 0 0 16px 0; letter-spacing: -0.01em;
 }
-.principles h3 a { color: var(--fg); text-decoration: none; }
-.principles h3 a:hover { color: var(--accent); }
+.principles h2 a { color: var(--fg); text-decoration: none; }
+.principles h2 a:hover { color: var(--accent); }
 .principles p { color: var(--fg-muted); margin-bottom: 12px; }
 .principles p:last-child { margin-bottom: 0; }
 
@@ -362,8 +362,23 @@ ol.issue-list .issue-summary { color: var(--fg-muted); margin: 10px 0 0; font-si
 .adjacent span { display: block; font: 14px var(--font-mono); color: var(--fg-muted); margin-bottom: 6px; }
 @media (max-width: 560px) { .adjacent { flex-direction: column; } }
 
+.principles-next { margin-top: 56px; }
+.showcase { --content-max: 930px; }
+.showcase .subhead { margin-bottom: 20px; }
+.showcase-links { display: flex; flex-wrap: wrap; gap: 8px 24px; max-width: var(--content-max); margin: 0 auto 32px; }
+.showcase-links a, .showcase summary { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; }
+.showcase summary { display: list-item; padding: 12px 0; cursor: pointer; }
+.showcase .signup { padding: clamp(16px, 4vw, 32px); }
+.showcase #badge, .showcase #submit { max-width: 720px; }
+.showcase .signup :is(input, textarea, button, p), .showcase .showcase-lesson { font-size: 16px; }
+.showcase .signup :is(input, textarea) { min-width: 0; width: 100%; min-height: 44px; border-color: var(--fg-muted); }
+.showcase .signup input.hp { width: 1px; }
+.showcase .signup button { min-height: 48px; background: var(--action); color: var(--bg); border-color: var(--action); }
+.showcase .signup button:hover { background: var(--fg); }
+.showcase-shot:focus-visible { outline-offset: -4px; }
+
 /* ── Showcase ─────────────────────────────────────────────────────────────
-   Two columns of cards inside the same 720px measure as the hero, so the grid
+   Two columns of cards inside the same measure as the hero, so the grid
    lines up with the headline above it. Cards are hairline-bordered, never
    shadowed — the site has no elevation anywhere else and this is not the place
    to introduce it. */
@@ -405,32 +420,30 @@ ol.showcase-grid {
   color: var(--fg); text-decoration: none;
 }
 .showcase-name:hover { color: var(--accent); }
-.showcase-cost { font-family: var(--font-mono); font-size: 13px; color: var(--accent); }
+.showcase-cost { font-family: var(--font-mono); font-size: 14px; color: var(--action); }
 ul.stack-tags {
   list-style: none; display: flex; flex-wrap: wrap;
   gap: 5px; margin: 10px 0 0; padding: 0;
 }
 ul.stack-tags li {
-  font-family: var(--font-mono); font-size: 11px; color: var(--fg-muted);
+  font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted);
   border: 1px solid var(--rule); border-radius: 3px; padding: 2px 7px;
 }
 .showcase-lesson { margin: 10px 0 14px; font-size: 14px; line-height: 1.5; }
 /* margin-top:auto pins the meta line to the bottom so it sits on one baseline
    across a row of cards with different amounts of lesson text. */
 .showcase-meta {
-  font-family: var(--font-mono); font-size: 12px; color: var(--fg-muted);
+  font-family: var(--font-mono); font-size: 14px; color: var(--fg-muted);
   margin: auto 0 0; display: flex; flex-wrap: wrap; gap: 3px 12px;
 }
 .showcase-empty { color: var(--fg-muted); grid-column: 1 / -1; }
 
 /* Multi-field variant of .signup. The single-field newsletter form is a flex
    row; an eight-field form is a stack. */
-.signup.stacked form { display: grid; grid-template-columns: 1fr; gap: 12px; }
-.signup.stacked label {
-  font-family: var(--font-mono); font-size: 13px; color: var(--fg-muted);
-  display: grid; gap: 4px;
-}
-.signup.stacked .opt { color: var(--fg-muted); opacity: 0.7; }
+.signup.stacked form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.signup.stacked label { font: 500 16px/1.5 var(--font-display); display: block; }
+.signup.stacked label :is(input, textarea) { display: block; margin-top: 6px; }
+.signup.stacked .opt { font-weight: 400; color: var(--fg-muted); }
 .signup.stacked textarea { resize: vertical; min-height: 76px; }
 .signup.stacked button { justify-self: start; }
 /* Honeypot: off-screen rather than display:none, which some bots skip. */

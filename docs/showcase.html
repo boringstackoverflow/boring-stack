@@ -45,16 +45,17 @@
   </div>
 </nav>
 
-<p class="eyebrow">real products, real bills, one lesson each</p>
+<main class="showcase">
 <h1 class="hero">Built with Boring Stack<span class="dot">.</span></h1>
-<p class="subhead">2 shipped products running on a stack their builders can read end to end. Costs are self-reported. Badge views are measured — that's the number we can actually check.</p>
+<p class="subhead">See what each builder shipped, what it costs and what they learned.</p>
+<div class="showcase-links"><a href="#submit">List your project ↓</a><a href="#badge">Get the badge ↓</a></div>
 
 <section>
   <ol class="showcase-grid">
 
     <li class="showcase-card">
       
-      <div class="showcase-shot"><img src="showcase/borela.png" alt="Borela" width="1200" height="630" loading="lazy" decoding="async"></div>
+      <a class="showcase-shot" href="https://borela.dev" rel="noopener" aria-label="Visit Borela"><img src="showcase/borela.png" alt="" width="1200" height="630" decoding="async"></a>
       
       <div class="showcase-body">
         <p class="showcase-head">
@@ -74,7 +75,7 @@
 
     <li class="showcase-card">
       
-      <div class="showcase-shot"><img src="showcase/boring-stack.png" alt="Boring Stack" width="1200" height="630" loading="lazy" decoding="async"></div>
+      <a class="showcase-shot" href="https://boringstack.org" rel="noopener" aria-label="Visit Boring Stack"><img src="showcase/boring-stack.png" alt="" width="1200" height="630" decoding="async"></a>
       
       <div class="showcase-body">
         <p class="showcase-head">
@@ -93,7 +94,7 @@
     </li>
 
   </ol>
-  <p class="tip">costs are self-reported and unverified. badge views are measured by api.boringstack.org through 2026-08-22, and are badge fetches rather than pageviews — close enough to compare listings against each other, not an audited number. previews are each site's own og:image, or a screenshot of its homepage, fetched once and served from this domain — your browser never calls out to a listed site.</p>
+  <p class="tip">Builders report their own costs. These can overlap when projects share a server. Badge views count image loads through 2026-08-22. We host the previews here.</p>
 </section>
 
 <section id="badge">
@@ -109,37 +110,28 @@
   <p>It renders like this, and follows your visitor's light or dark preference:</p>
   <p><a href="#badge"><img src="https://api.boringstack.org/badge.svg" alt="Built with Boring Stack" width="186" height="28"></a></p>
 
-  <p>Once your project is listed you get a per-project URL — <code>/badge/&lt;your-slug&gt;.svg</code> — which is the same image but attributes views to your listing. We'll send it with your confirmation email.</p>
-
-  <h3>What the badge records</h3>
-  <p>When a browser loads the badge, <code>api.boringstack.org</code> records exactly one thing: <strong>the hostname of the page it was loaded from</strong> — <code>example.com</code>, never the path, never the query string — added to a counter bucketed by day.</p>
-
-  <ul class="pushbacks">
-    <li><span class="reflex">IP addresses</span><span><span class="pick">not recorded</span><span class="why">Not stored, not hashed, not logged.</span></span></li>
-    <li><span class="reflex">cookies, localStorage</span><span><span class="pick">none</span><span class="why">It's an image. Images can't set them and this one doesn't try.</span></span></li>
-    <li><span class="reflex">visitor identity</span><span><span class="pick">none</span><span class="why">There is no visitor hash and no per-visitor row. A badge has no visitor.</span></span></li>
-    <li><span class="reflex">one row per request</span><span><span class="pick">one counter per host per day</span><span class="why">Ten thousand loads from one site in one day is a single row with the number 10000 in it.</span></span></li>
-  </ul>
-
-  <p class="tip">the unlisted badge is counted the same way, by hostname only. that's how we find projects using it that haven't been listed — and then we email them, once.</p>
+  <p>After confirmation, use the project badge URL in your email to count views for your listing.</p>
+  <details>
+    <summary>What does the badge record?</summary>
+    <p>Each load adds one to a daily total for the referring hostname and project. The counter stores no full URLs, IP addresses, cookies or visitor IDs. We also count sites using the generic badge so we can invite their builders to join.</p>
+  </details>
 </section>
 
 <section id="submit">
   <h2>List your project</h2>
   <div class="signup primary stacked">
-    <h3>Add it to the showcase</h3>
-    <p>A human reads every submission. We check the badge is live on your site before listing you — that check is the only proof of ownership we have.</p>
+    <p>Add the <a href="#badge">badge</a> to your site, then submit this form and confirm your email. We check the badge and review each project before listing it.</p>
     <form id="showcase-form"
           action="https://api.boringstack.org/v1/showcase/submit"
           method="post" autocomplete="on" target="_top">
-      <label>project name <input type="text" name="name" required maxlength="60" placeholder="TinyCRM"></label>
-      <label>url <input type="url" name="url" required maxlength="200" placeholder="https://tinycrm.example"></label>
-      <label>repo <span class="opt">(optional)</span> <input type="url" name="repo_url" maxlength="200" placeholder="https://github.com/you/tinycrm"></label>
-      <label>stack <input type="text" name="stack" maxlength="120" placeholder="go, sqlite, litestream, caddy, hetzner"></label>
-      <label>monthly cost <span class="opt">(optional, self-reported)</span> <input type="text" name="cost" maxlength="12" inputmode="decimal" placeholder="5.84"></label>
-      <label>your handle <span class="opt">(optional)</span> <input type="text" name="builder" maxlength="40" placeholder="@you"></label>
-      <label>one lesson <textarea name="lesson" required maxlength="280" rows="3" placeholder="The thing you'd tell someone starting the same project."></textarea></label>
-      <label>your email <input type="email" name="email" required placeholder="you@vps.lan"></label>
+      <label>Project name <input type="text" name="name" required maxlength="60" placeholder="TinyCRM"></label>
+      <label>Website (https://) <input type="url" name="url" required maxlength="200" pattern="https://.+" placeholder="https://tinycrm.example"></label>
+      <label>Repository <span class="opt">(optional)</span> <input type="url" name="repo_url" maxlength="200" placeholder="https://github.com/you/app"></label>
+      <label>Stack <input type="text" name="stack" maxlength="120" placeholder="Go, SQLite, Caddy"></label>
+      <label>Monthly cost in USD <span class="opt">(optional, self-reported)</span> <input type="text" name="cost" maxlength="12" inputmode="decimal" placeholder="5.84"></label>
+      <label>Your handle <span class="opt">(optional)</span> <input type="text" name="builder" maxlength="40" placeholder="@you"></label>
+      <label>One lesson <textarea name="lesson" required maxlength="280" rows="3" placeholder="The thing you'd tell someone starting the same project."></textarea></label>
+      <label>Email address <input type="email" name="email" required placeholder="you@example.com"></label>
       <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Submit for review</button>
     </form>
@@ -147,6 +139,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <span><a href="index.html#newsletter">subscribe</a> · <a href="feed.xml">rss</a></span>
   <span><a href="https://x.com/boringstack">@boringstack</a> / 2026 / MIT</span>
